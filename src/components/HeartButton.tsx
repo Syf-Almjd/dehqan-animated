@@ -7,7 +7,7 @@ import { useUI } from "@/store/ui";
 import { useMounted } from "@/lib/useMounted";
 import type { CardProduct } from "@/lib/types";
 
-export default function HeartButton({ p, className = "" }: { p: CardProduct; className?: string }) {
+export default function HeartButton({ p, className = "", size = "md" }: { p: CardProduct; className?: string; size?: "sm" | "md" }) {
   const mounted = useMounted();
   const on = useWishlist((s) => s.items.some((i) => i.id === p.id)) && mounted;
   const toggle = useWishlist((s) => s.toggle);
@@ -36,9 +36,9 @@ export default function HeartButton({ p, className = "" }: { p: CardProduct; cla
     <span className={className || "relative"}>
       <button
         ref={btn} onClick={click} aria-pressed={on} aria-label={on ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`}
-        className={`relative grid h-10 w-10 place-items-center rounded-full border border-ink/15 bg-white transition-colors hover:bg-gold ${on ? "text-leaf" : ""}`}
+        className={`relative grid place-items-center rounded-full border border-ink/15 bg-white transition-colors hover:bg-gold ${size === "sm" ? "h-8 w-8 sm:h-10 sm:w-10" : "h-10 w-10"} ${on ? "text-leaf" : ""}`}
       >
-        <HeartIcon filled={on} className="h-5 w-5" />
+        <HeartIcon filled={on} className={size === "sm" ? "h-4 w-4 sm:h-5 sm:w-5" : "h-5 w-5"} />
       </button>
     </span>
   );

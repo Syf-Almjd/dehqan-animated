@@ -41,101 +41,196 @@ export default async function ProductPage({ params }: Params) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10">
+    <div className="mx-auto max-w-7xl px-4 pt-5 pb-24 sm:px-6 sm:py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <nav className="text-sm font-semibold opacity-60" aria-label="Breadcrumb">
-        <Link href="/products" className="hover:underline">Shop</Link>
-        {p.category && <> / <Link href={`/products?category=${p.category.slug}`} className="hover:underline">{p.category.name}</Link></>}
-        {" / "}<span>{p.name}</span>
+      
+      {/* Breadcrumb - mobile friendly wrap & truncate */}
+      <nav className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-semibold text-ink/65" aria-label="Breadcrumb">
+        <Link href="/products" className="hover:text-forest transition-colors">Shop</Link>
+        {p.category && (
+          <>
+            <span className="opacity-40">/</span>
+            <Link href={`/products?category=${p.category.slug}`} className="hover:text-forest transition-colors">{p.category.name}</Link>
+          </>
+        )}
+        <span className="opacity-40">/</span>
+        <span className="truncate max-w-[180px] sm:max-w-none text-ink font-bold">{p.name}</span>
       </nav>
 
-      <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <div className="md:sticky md:top-24 md:self-start"><ProductGallery images={images} name={p.name} /></div>
-        <Reveal className="md:pt-4">
+      {/* Main product showcase grid */}
+      <div className="mt-4 sm:mt-6 grid gap-6 sm:gap-10 md:grid-cols-2 items-start">
+        <div className="min-w-0 w-full md:sticky md:top-24 md:self-start">
+          <ProductGallery images={images} name={p.name} videoUrl={p.video_url} />
+        </div>
+
+        <Reveal className="min-w-0 md:pt-2">
+          {/* Category & Origin chips */}
           <div className="flex flex-wrap items-center gap-2">
-            {p.category && <Link href={`/products?category=${p.category.slug}`} className="rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest">{p.category.name}</Link>}
-            {p.origin && <span className="rounded-full border border-leaf/30 px-3 py-1 text-xs font-bold uppercase tracking-wider text-leaf">Origin: {p.origin}</span>}
+            {p.category && (
+              <Link href={`/products?category=${p.category.slug}`} className="rounded-full bg-gold px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-forest hover:bg-gold/90 transition-colors">
+                {p.category.name}
+              </Link>
+            )}
+            {p.origin && (
+              <span className="rounded-full border border-leaf/30 bg-leaf/5 px-3 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-leaf">
+                Origin: {p.origin}
+              </span>
+            )}
+            {p.video_url && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-forest">
+                <span>📹</span> Video Available
+              </span>
+            )}
           </div>
-          <h1 className="font-display mt-4 text-5xl font-bold leading-[1] text-forest md:text-6xl">{p.name}</h1>
-          {p.name_ar && <p className="font-ar mt-2 text-3xl text-gold" lang="ar" dir="rtl">{p.name_ar}</p>}
+
+          {/* Product Titles */}
+          <h1 className="font-display mt-3 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-forest">
+            {p.name}
+          </h1>
+          {p.name_ar && (
+            <p className="font-ar mt-1 text-2xl sm:text-3xl text-gold" lang="ar" dir="rtl">
+              {p.name_ar}
+            </p>
+          )}
+
+          {/* Star rating & review count */}
           {p.rating && (
-            <a href="#reviews" className="mt-4 inline-flex items-center gap-2 text-sm font-bold hover:underline">
-              <Stars value={p.rating.avg} /> {p.rating.avg.toFixed(1)} <span className="opacity-60">· {p.rating.count} reviews</span>
+            <a href="#reviews" className="mt-3 inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-ink/80 hover:text-forest transition-colors">
+              <Stars value={p.rating.avg} size={15} /> <span>{p.rating.avg.toFixed(1)}</span> <span className="opacity-60">· {p.rating.count} reviews</span>
             </a>
           )}
-          <p className="mt-5 flex flex-wrap items-baseline gap-3 text-4xl font-bold text-forest">
-            {money(p.price_cents)}
-            {p.unit && <span className="text-base font-bold text-ink/50">/ {p.unit}</span>}
-            {sale && <><s className="text-xl font-medium opacity-45">{money(p.compare_at_cents!)}</s><span className="rounded-full bg-leaf px-3 py-1 text-sm text-white">Save {money(p.compare_at_cents! - p.price_cents)}</span></>}
+
+          {/* Price & Savings */}
+          <p className="mt-4 flex flex-wrap items-baseline gap-2.5 sm:gap-3 text-3xl sm:text-4xl font-bold text-forest">
+            <span>{money(p.price_cents)}</span>
+            {p.unit && <span className="text-sm sm:text-base font-bold text-ink/50">/ {p.unit}</span>}
+            {sale && (
+              <>
+                <s className="text-lg sm:text-xl font-medium opacity-45">{money(p.compare_at_cents!)}</s>
+                <span className="rounded-full bg-leaf px-2.5 py-0.5 text-xs sm:text-sm text-white font-bold">
+                  Save {money(p.compare_at_cents! - p.price_cents)}
+                </span>
+              </>
+            )}
           </p>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/80">{p.description}</p>
-          {p.description_ar && <p className="font-ar mt-3 max-w-lg text-right text-lg leading-loose text-ink/65" lang="ar" dir="rtl">{p.description_ar}</p>}
-          <div className="mt-8 max-w-lg"><AddToCart product={card} /></div>
-          <Link href={`/wholesale?product=${p.slug}`} className="mt-4 flex max-w-lg items-center justify-between rounded-2xl border border-gold/40 bg-[#fbf6ea] p-4 text-sm transition-colors hover:border-gold">
-            <span><b className="text-forest">Buying in bulk?</b> <span className="text-ink/60">Cartons, bags & private label – request samples and a quote.</span></span>
-            <span className="font-bold text-gold">→</span>
+
+          {/* Description */}
+          <p className="mt-4 max-w-lg text-base sm:text-lg leading-relaxed text-ink/80">
+            {p.description}
+          </p>
+          {p.description_ar && (
+            <p className="font-ar mt-2 max-w-lg text-right text-base sm:text-lg leading-loose text-ink/70" lang="ar" dir="rtl">
+              {p.description_ar}
+            </p>
+          )}
+
+          {/* Add to Cart component */}
+          <div className="mt-6 max-w-lg">
+            <AddToCart product={card} />
+          </div>
+
+          {/* Wholesale Bulk Order Callout */}
+          <Link
+            href={`/wholesale?product=${p.slug}`}
+            className="mt-4 flex max-w-lg items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-[#fbf6ea] p-3.5 sm:p-4 text-xs sm:text-sm transition-all hover:border-gold hover:shadow-xs"
+          >
+            <span>
+              <b className="text-forest">Buying in bulk?</b>{" "}
+              <span className="text-ink/65 block sm:inline">
+                Cartons, bags & private label – request samples & quote.
+              </span>
+            </span>
+            <span className="shrink-0 font-bold text-gold text-base sm:text-lg">→</span>
           </Link>
 
-          <div className="mt-8 grid max-w-lg grid-cols-3 gap-2 text-center text-xs font-bold">
+          {/* 3 Pillar feature badges */}
+          <div className="mt-6 grid max-w-lg grid-cols-3 gap-2 text-center text-[11px] sm:text-xs font-bold">
             {[["🌾", "Direct from farmers"], ["⚖️", "Sorted & graded"], ["📦", "Bulk packing available"]].map(([e, t]) => (
-              <div key={t} className="rounded-2xl border border-ink/10 bg-white/60 p-3"><div className="text-xl">{e}</div>{t}</div>
+              <div key={t} className="rounded-2xl border border-ink/10 bg-white/70 p-2 sm:p-3 shadow-xs">
+                <div className="text-lg sm:text-xl">{e}</div>
+                <p className="mt-1 leading-tight">{t}</p>
+              </div>
             ))}
           </div>
 
-          <div className="mt-8 max-w-lg divide-y-2 divide-ink/10 border-y-2 border-ink/10">
+          {/* Collapsible Details */}
+          <div className="mt-6 sm:mt-8 max-w-lg divide-y-2 divide-ink/10 border-y-2 border-ink/10">
             {[
-              ["Origin", `${p.origin ?? "Afghanistan"}. Sourced directly from growers in Afghanistan’s key growing zones – no middlemen, full traceability.`],
-              ["Grades & packaging", `Retail pack shown${p.unit ? ` (${p.unit})` : ""}. Different grades, qualities and packaging options are available – cartons or bags in the sizes you need, with private labelling. Specifications and minimum order quantities on request.`],
+              ["Origin & Quality", `${p.origin ?? "Afghanistan"}. Sourced directly from family growers across Afghanistan’s legendary growing valleys. 100% direct traceability, harvested at peak maturity and naturally sun-dried or cured.`],
+              ["Grades & Packaging", `Retail pack shown${p.unit ? ` (${p.unit})` : ""}. Custom packaging available for global export: airtight foil cartons, traditional sacks, and private labelling tailored to your store specifications.`],
               ...(category?.notes ?? []).map((n) => [n.title, n.body]),
             ].map(([t, body], i) => (
-              <details key={t} open={i === 0} className="group py-4">
-                <summary className="flex items-center justify-between font-display text-xl font-bold">{t}<span className="chev inline-block text-2xl transition-transform">+</span></summary>
-                <p className="mt-2 text-sm leading-relaxed opacity-75">{body}</p>
+              <details key={t} open={i === 0} className="group py-3.5 sm:py-4">
+                <summary className="flex cursor-pointer items-center justify-between font-display text-lg sm:text-xl font-bold select-none text-forest">
+                  <span>{t}</span>
+                  <span className="inline-block text-xl sm:text-2xl transition-transform group-open:rotate-45 text-gold">+</span>
+                </summary>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink/75">{body}</p>
               </details>
             ))}
           </div>
         </Reveal>
       </div>
 
-      <section id="reviews" className="mt-24 scroll-mt-24">
-        <Reveal><h2 className="font-display text-4xl font-bold md:text-5xl">Reviews</h2></Reveal>
-        <div className="mt-8 grid gap-10 lg:grid-cols-[320px_1fr]">
+      {/* Reviews Section */}
+      <section id="reviews" className="mt-16 sm:mt-24 scroll-mt-24">
+        <Reveal>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-forest">Customer Reviews</h2>
+        </Reveal>
+        <div className="mt-6 sm:mt-8 grid gap-8 lg:grid-cols-[320px_1fr]">
           <div className="space-y-6">
-            <div className="card p-6">
-              <p className="font-display text-6xl font-bold">{p.rating ? p.rating.avg.toFixed(1) : "–"}</p>
-              {p.rating && <Stars value={p.rating.avg} size={20} />}
-              <p className="mt-1 text-sm opacity-60">{reviews.length} review{reviews.length === 1 ? "" : "s"}</p>
+            <div className="card p-5 sm:p-6">
+              <p className="font-display text-5xl sm:text-6xl font-bold text-forest">{p.rating ? p.rating.avg.toFixed(1) : "–"}</p>
+              {p.rating && <div className="mt-2"><Stars value={p.rating.avg} size={22} /></div>}
+              <p className="mt-1.5 text-xs sm:text-sm opacity-60">{reviews.length} verified review{reviews.length === 1 ? "" : "s"}</p>
               <div className="mt-4 space-y-1.5">
                 {hist.map(({ n, c }) => (
                   <div key={n} className="flex items-center gap-2 text-xs font-bold">
-                    <span className="w-3">{n}</span>
-                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10"><div className="h-full rounded-full bg-[#ffb800]" style={{ width: `${reviews.length ? (c / reviews.length) * 100 : 0}%` }} /></div>
+                    <span className="w-3 text-ink/70">{n}</span>
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10">
+                      <div className="h-full rounded-full bg-[#ffb800]" style={{ width: `${reviews.length ? (c / reviews.length) * 100 : 0}%` }} />
+                    </div>
                     <span className="w-4 text-right opacity-60">{c}</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="card p-6">
-              <p className="font-display text-xl font-bold">Write a review</p>
+            <div className="card p-5 sm:p-6">
+              <p className="font-display text-lg sm:text-xl font-bold text-forest">Write a review</p>
               <div className="mt-3">
-                {user ? <ReviewForm productId={p.id} slug={p.slug} />
-                  : isSupabaseConfigured ? <Link href={`/login?next=/products/${p.slug}`} className="btn btn-dark">Sign in to review</Link>
-                  : <p className="text-sm opacity-60">Connect Supabase to collect reviews.</p>}
+                {user ? (
+                  <ReviewForm productId={p.id} slug={p.slug} />
+                ) : isSupabaseConfigured ? (
+                  <Link href={`/login?next=/products/${p.slug}`} className="btn btn-dark w-full text-center">
+                    Sign in to review
+                  </Link>
+                ) : (
+                  <p className="text-xs sm:text-sm opacity-60">Connect Supabase to collect customer reviews.</p>
+                )}
               </div>
             </div>
           </div>
+
           <RevealGroup className="space-y-4">
-            {reviews.length === 0 && <p className="card p-8 text-center font-semibold opacity-70">No reviews yet – be the first!</p>}
+            {reviews.length === 0 && (
+              <div className="card p-8 text-center">
+                <span className="text-3xl">⭐</span>
+                <p className="mt-2 font-display text-lg font-bold text-forest">No reviews yet</p>
+                <p className="mt-1 text-xs sm:text-sm text-ink/60">Be the first to share your experience with this harvest!</p>
+              </div>
+            )}
             {reviews.map((r) => (
-              <article key={r.id} className="card p-6">
+              <article key={r.id} className="card p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Stars value={r.rating} />
+                  <Stars value={r.rating} size={15} />
                   <span className="text-xs font-semibold opacity-50">{dateFmt(r.created_at)}</span>
                 </div>
-                {r.title && <h3 className="font-display mt-2 text-xl font-bold">{r.title}</h3>}
-                <p className="mt-1 opacity-80">{r.body}</p>
-                <p className="mt-3 flex items-center gap-2 text-sm font-bold">
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs text-cream">{r.author_name[0]}</span>
+                {r.title && <h3 className="font-display mt-2 text-lg sm:text-xl font-bold text-forest">{r.title}</h3>}
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed opacity-80">{r.body}</p>
+                <p className="mt-3 flex items-center gap-2 text-xs sm:text-sm font-bold text-forest">
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-forest text-xs text-cream">
+                    {r.author_name[0]}
+                  </span>
                   {r.author_name}
                 </p>
               </article>
@@ -144,10 +239,17 @@ export default async function ProductPage({ params }: Params) {
         </div>
       </section>
 
+      {/* Related Products */}
       {related.length > 0 && (
-        <section className="mt-24">
-          <Reveal><h2 className="font-display text-4xl font-bold">You might also like</h2></Reveal>
-          <RevealGroup className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">{related.map((r) => <ProductCard key={r.id} p={r} />)}</RevealGroup>
+        <section className="mt-16 sm:mt-24">
+          <Reveal>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-forest">You might also like</h2>
+          </Reveal>
+          <RevealGroup className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {related.map((r) => (
+              <ProductCard key={r.id} p={r} />
+            ))}
+          </RevealGroup>
         </section>
       )}
 

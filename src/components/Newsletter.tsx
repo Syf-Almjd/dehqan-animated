@@ -11,14 +11,14 @@ export default function Newsletter() {
     if (state?.error) gsap.fromTo(box.current, { x: -10 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
   }, [state]);
   return (
-    <div ref={box} className="relative overflow-hidden rounded-[28px] border border-gold/30 bg-[#fbf6ea] p-8 md:p-14">
+    <div ref={box} className="relative overflow-hidden rounded-2xl sm:rounded-[28px] border border-gold/30 bg-[#fbf6ea] p-6 sm:p-10 md:p-14">
       <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-gold/30" />
       <div className="pointer-events-none absolute -right-4 -top-4 h-40 w-40 rounded-full border border-dashed border-gold/40" />
-      <div className="relative grid items-center gap-8 md:grid-cols-2">
+      <div className="relative grid items-center gap-6 sm:gap-8 md:grid-cols-2">
         <div>
           <p className="eyebrow">Harvest updates · <span className="font-ar tracking-normal" lang="ar">أخبار الحصاد</span></p>
-          <h2 className="font-display mt-3 text-4xl font-bold leading-tight text-forest md:text-5xl">Be first to hear about each new harvest.</h2>
-          <p className="mt-3 max-w-sm text-ink/65">New-season raisins, fresh saffron and honey arrivals. No spam, ever.</p>
+          <h2 className="font-display mt-2.5 text-3xl font-bold leading-tight text-forest sm:text-4xl md:text-5xl">Be first to hear about each new harvest.</h2>
+          <p className="mt-2.5 max-w-sm text-sm sm:text-base text-ink/65">New-season raisins, fresh saffron and honey arrivals. No spam, ever.</p>
         </div>
         {state?.ok ? (
           <p className="font-display text-3xl font-bold text-leaf">Thank you – you’re on the list. 🌾</p>

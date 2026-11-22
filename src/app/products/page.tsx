@@ -68,22 +68,22 @@ export default async function Shop({ searchParams }: { searchParams: Promise<SP>
   ].filter(Boolean) as { label: string; over: Partial<SP> }[];
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-12">
+    <div className="mx-auto max-w-7xl px-4 py-7 sm:px-5 sm:py-12">
       {current ? (
-        <Reveal className="grain relative overflow-hidden rounded-[28px] bg-forest text-cream">
+        <Reveal className="grain relative overflow-hidden rounded-2xl sm:rounded-[28px] bg-forest text-cream">
           {current.image_url && <Image src={current.image_url} alt="" fill priority sizes="100vw" className="object-cover opacity-35" />}
-          <div className="relative grid gap-6 p-8 md:grid-cols-2 md:p-12">
+          <div className="relative grid gap-5 p-5 sm:p-8 md:grid-cols-2 md:gap-8 md:p-12">
             <div>
               <p className="eyebrow">{current.kicker}</p>
-              <h1 className="font-display mt-2 text-5xl font-bold md:text-7xl">{current.name}</h1>
-              <span className="gold-rule mt-4" />
-              <p className="font-display mt-4 max-w-md text-lg italic text-cream/80">{current.description}</p>
+              <h1 className="font-display mt-1.5 text-3xl font-bold sm:text-5xl md:text-6xl">{current.name}</h1>
+              <span className="gold-rule mt-3.5" />
+              <p className="font-display mt-3.5 max-w-md text-base italic text-cream/85 sm:text-lg">{current.description}</p>
             </div>
             <div className="text-right" lang="ar" dir="rtl">
-              <p className="font-ar text-sm text-gold">{current.kicker_ar}</p>
-              <p className="font-ar mt-1 text-5xl leading-[1.3] md:text-6xl">{current.name_ar}</p>
+              <p className="font-ar text-xs sm:text-sm text-gold">{current.kicker_ar}</p>
+              <p className="font-ar mt-1 text-3xl leading-[1.3] sm:text-5xl md:text-6xl">{current.name_ar}</p>
               <span className="gold-rule mr-0 ml-auto mt-3" />
-              <p className="font-ar mr-0 ml-auto mt-4 max-w-md text-lg leading-loose text-cream/70">{current.description_ar}</p>
+              <p className="font-ar mr-0 ml-auto mt-3 max-w-md text-base leading-loose text-cream/75 sm:text-lg">{current.description_ar}</p>
             </div>
           </div>
         </Reveal>
@@ -93,52 +93,78 @@ export default async function Shop({ searchParams }: { searchParams: Promise<SP>
           sub_ar="زبيب وفواكه مجففة ومكسرات وزعفران وعسل جبلي وشيلاجيت – مباشرةً من المزارعين الأفغان." />
       )}
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[230px_1fr]">
+      {/* Effortless 1-tap horizontal category bar for mobile & tablet */}
+      <div className="mt-6 flex gap-2 overflow-x-auto pb-1 no-scrollbar lg:hidden">
+        <Link
+          href={href(sp, { category: undefined })}
+          scroll={false}
+          className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${!sp.category ? "border-forest bg-forest text-cream" : "border-ink/15 bg-white text-forest hover:border-gold"}`}
+        >
+          All
+        </Link>
+        {categories.map((c) => (
+          <Link
+            key={c.id}
+            href={href(sp, { category: sp.category === c.slug ? undefined : c.slug })}
+            scroll={false}
+            className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${sp.category === c.slug ? "border-forest bg-forest text-cream" : "border-ink/15 bg-white text-forest hover:border-gold"}`}
+          >
+            {c.name}
+          </Link>
+        ))}
+      </div>
+
+      <div className="mt-5 sm:mt-8 lg:mt-10 grid gap-8 lg:grid-cols-[230px_1fr]">
         <aside className="hidden lg:block"><div className="sticky top-24"><Filters sp={sp} categories={categories} /></div></aside>
 
-        <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <form action="/products" className="relative flex-1 min-w-48">
+        <div className="min-w-0">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+            <form action="/products" className="relative flex-1">
               {Object.entries(clean({ ...sp, q: undefined })).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
-              <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" />
-              <input name="q" defaultValue={sp.q} placeholder="Search the shop…" className="input !py-2 !pl-10" aria-label="Search products" />
+              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 opacity-50" />
+              <input name="q" defaultValue={sp.q} placeholder="Search the shop…" className="input !py-2.5 !pl-10" aria-label="Search products" />
             </form>
-            <SortSelect value={sp.sort ?? "newest"} base={clean({ ...sp, sort: undefined })} />
+            <div className="flex items-center gap-2.5">
+              <SortSelect value={sp.sort ?? "newest"} base={clean({ ...sp, sort: undefined })} />
+            </div>
           </div>
 
-          <details className="mt-3 rounded-2xl border border-ink/15 bg-white p-3 lg:hidden">
-            <summary className="font-bold">Filters {chips.length > 0 && <span className="text-leaf">({chips.length})</span>}</summary>
-            <div className="mt-3"><Filters sp={sp} categories={categories} /></div>
+          <details className="mt-3 rounded-2xl border border-ink/15 bg-white px-4 py-3 lg:hidden">
+            <summary className="flex items-center justify-between text-sm font-bold text-forest">
+              <span>Price &amp; availability filters {chips.length > 0 && <span className="text-leaf">({chips.length})</span>}</span>
+              <span className="chev inline-block text-lg text-gold transition-transform">+</span>
+            </summary>
+            <div className="mt-3 border-t border-ink/10 pt-3"><Filters sp={sp} categories={categories} /></div>
           </details>
 
           {chips.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {chips.map((c) => (
-                <Link key={c.label} href={href(sp, c.over)} scroll={false} className="flex items-center gap-1.5 rounded-full border border-ink/15 bg-gold px-3 py-1 text-sm font-bold hover:bg-white">
+                <Link key={c.label} href={href(sp, c.over)} scroll={false} className="flex items-center gap-1.5 rounded-full border border-ink/15 bg-gold px-3 py-1 text-xs sm:text-sm font-bold hover:bg-white">
                   {c.label} <CloseIcon className="h-3.5 w-3.5" />
                 </Link>
               ))}
-              <Link href="/products" scroll={false} className="text-sm font-bold underline">Clear all</Link>
+              <Link href="/products" scroll={false} className="text-xs sm:text-sm font-bold underline">Clear all</Link>
             </div>
           )}
 
           {products.length === 0 ? (
-            <div className="card mt-8 p-12 text-center">
+            <div className="card mt-8 p-10 sm:p-12 text-center">
               <p className="text-5xl">🌾</p>
-              <p className="font-display mt-3 text-3xl font-bold">Nothing matched</p>
-              <p className="mt-1 opacity-60">Try fewer filters or a different search.</p>
+              <p className="font-display mt-3 text-2xl sm:text-3xl font-bold">Nothing matched</p>
+              <p className="mt-1 text-sm opacity-60">Try fewer filters or a different search.</p>
               <Link href="/products" className="btn btn-primary mt-6">Clear filters</Link>
             </div>
           ) : (
-            <RevealGroup key={JSON.stringify(sp)} className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
+            <RevealGroup key={JSON.stringify(sp)} className="mt-5 sm:mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
               {products.map((p) => <ProductCard key={p.id} p={p} />)}
             </RevealGroup>
           )}
 
           {current?.notes?.map((n) => (
-            <Reveal key={n.title} className="mt-10 grid gap-6 rounded-[22px] border border-gold/30 border-l-4 border-l-gold bg-[#fbf6ea] p-6 md:grid-cols-2">
-              <div><h2 className="font-display text-2xl font-bold text-forest">{n.title}</h2><p className="mt-2 text-sm leading-relaxed text-ink/70">{n.body}</p></div>
-              <div className="text-right" lang="ar" dir="rtl"><h2 className="font-ar text-2xl text-leaf">{n.title_ar}</h2><p className="font-ar mt-2 text-sm leading-loose text-ink/65">{n.body_ar}</p></div>
+            <Reveal key={n.title} className="mt-10 grid gap-5 sm:gap-6 rounded-[22px] border border-gold/30 border-l-4 border-l-gold bg-[#fbf6ea] p-5 sm:p-6 md:grid-cols-2">
+              <div><h2 className="font-display text-xl sm:text-2xl font-bold text-forest">{n.title}</h2><p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink/70">{n.body}</p></div>
+              <div className="text-right" lang="ar" dir="rtl"><h2 className="font-ar text-xl sm:text-2xl text-leaf">{n.title_ar}</h2><p className="font-ar mt-2 text-xs sm:text-sm leading-loose text-ink/65">{n.body_ar}</p></div>
             </Reveal>
           ))}
         </div>

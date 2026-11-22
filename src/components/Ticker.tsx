@@ -36,11 +36,11 @@ type Item =
 // Concise ticker — a few signature products, clean and punchy.
 const SENTENCE: Item[] = [
   { w: "Raisins" }, { g: "diamond", gap: 0.45 },
-  { img: "/products/green-raisins.jpg", alt: "Green raisins", gap: 0.45 },
+  { img: "/products/cover-raisins.jpg", alt: "Green raisins", gap: 0.45 },
   { w: "Saffron", hl: "#b3261e", gap: 0.5 }, { g: "crocus", gap: 0.35 },
-  { img: "/products/saffron-front.jpg", alt: "Herati saffron", gap: 0.35 },
+  { img: "/products/herati-saffron-1.jpg", alt: "Herati saffron", gap: 0.35 },
   { w: "Honey", gap: 0.5 }, { g: "drop", gap: 0.35 },
-  { img: "/products/honey-amber.jpg", alt: "Mountain honey", gap: 0.35 },
+  { img: "/products/hd/honey-dipper.jpg", alt: "Mountain honey", gap: 0.35 },
   { w: "Nuts", hl: "#c99a2e", gap: 0.5 }, { g: "sun", gap: 0.4 },
   { w: "Dried Fruits", gap: 0.5 }, { g: "wheat", gap: 0.4 },
   { w: "— straight", gap: 0.5 }, { g: "arrow", gap: 0.4 },
@@ -156,7 +156,7 @@ export default function Ticker() {
     // The wrapper matters: GSAP's pin inserts a "pin-spacer" around <section>. React owns this outer div,
     // so on route change it removes the wrapper cleanly instead of crashing on the moved node.
     <div>
-    <section ref={section} aria-label="From the farmer’s hand" className="relative h-screen overflow-hidden bg-parchment text-forest" style={{ perspective: PERSPECTIVE }}>
+    <section ref={section} aria-label="From the farmer’s hand" className="relative h-[68vh] sm:h-[82vh] lg:h-screen overflow-hidden bg-parchment text-forest" style={{ perspective: PERSPECTIVE }}>
       {/* far layer */}
       <div ref={back} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[260vw]">
         {BACK.map((b, i) => (
@@ -164,12 +164,12 @@ export default function Ticker() {
         ))}
       </div>
 
-      <p className="absolute left-5 top-24 z-30 text-xs font-bold uppercase tracking-[.2em] md:left-10">The harvest · keep scrolling ↓ · <span className="font-ar tracking-normal" lang="ar">من يد المزارع</span></p>
+      <p className="absolute left-4 top-6 z-30 text-[11px] sm:text-xs font-bold uppercase tracking-[.18em] sm:left-6 sm:top-14 md:left-10 lg:top-20">The harvest · keep scrolling ↓ · <span className="font-ar tracking-normal" lang="ar">من يد المزارع</span></p>
 
       <div
         ref={track}
-        className="font-display relative z-10 flex h-full w-max items-center whitespace-nowrap pl-[12vw] pr-[30vw] font-bold leading-none will-change-transform"
-        style={{ fontSize: "clamp(3.2rem, 15vw, 15rem)", transformStyle: "preserve-3d" }}
+        className="font-display relative z-10 flex h-full w-max items-center whitespace-nowrap pl-[10vw] pr-[26vw] font-bold leading-none will-change-transform"
+        style={{ fontSize: "clamp(2.8rem, 13vw, 14rem)", transformStyle: "preserve-3d" }}
       >
         {SENTENCE.map((it, i) => {
           const style = { marginLeft: `${it.gap ?? 0}em` };

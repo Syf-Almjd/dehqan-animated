@@ -112,8 +112,8 @@ details[open] .chev { transform: rotate(45deg); }
   h1.font-display { word-break: break-word; }
 }
 
-/* Prevent horizontal overflow */
-html, body { overflow-x: hidden; }
+/* Prevent horizontal overflow without breaking position:sticky */
+html, body { overflow-x: clip; }
 
 /* Smooth scrolling */
 html { scroll-behavior: smooth; }

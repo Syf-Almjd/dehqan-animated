@@ -62,17 +62,17 @@ export default function CartDrawer() {
         aria-label="Shopping cart"
         className="invisible fixed inset-y-0 right-0 z-[61] flex w-full max-w-md flex-col border-l border-ink/10 bg-cream"
       >
-        <div className="flex items-center justify-between border-b border-ink/10 px-6 py-5">
-          <h2 className="font-display text-3xl font-bold">Your cart <span className="text-leaf">({mounted ? cartCount(items) : 0})</span></h2>
+        <div className="flex items-center justify-between border-b border-ink/10 px-4 sm:px-6 py-4 sm:py-5">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold">Your cart <span className="text-leaf">({mounted ? cartCount(items) : 0})</span></h2>
           <button ref={closeBtn} onClick={close} className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 hover:bg-gold" aria-label="Close cart"><CloseIcon /></button>
         </div>
 
-        <div className="border-b border-ink/10/10 px-6 py-4">
-          <p className="text-sm font-bold">{toFree > 0 ? <>You&apos;re <span className="text-leaf">{money(toFree)}</span> away from free shipping</> : "🎉 Free shipping unlocked!"}</p>
-          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-ink/10"><div ref={meter} className="h-full w-0 rounded-full bg-mint" /></div>
+        <div className="border-b border-ink/10 px-4 sm:px-6 py-3.5 sm:py-4">
+          <p className="text-xs sm:text-sm font-bold">{toFree > 0 ? <>You&apos;re <span className="text-leaf">{money(toFree)}</span> away from free shipping</> : "🎉 Free shipping unlocked!"}</p>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-ink/10"><div ref={meter} className="h-full w-0 rounded-full bg-mint" /></div>
         </div>
 
-        <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 py-4">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 sm:px-6 py-4">
           {mounted && items.length === 0 ? (
             <div className="grid h-full place-items-center text-center">
               <div>
@@ -86,10 +86,10 @@ export default function CartDrawer() {
               {mounted && items.map((i) => (
                 <li key={i.id} data-line-item className="flex gap-3 rounded-2xl border border-ink/15 bg-white p-3">
                   <Link href={`/products/${i.slug}`} onClick={close} className="w-20 shrink-0"><ProductVisual p={i} className="aspect-square rounded-xl" /></Link>
-                  <div className="flex flex-1 flex-col justify-between">
+                  <div className="flex flex-1 min-w-0 flex-col justify-between gap-2">
                     <div className="flex justify-between gap-2">
-                      <Link href={`/products/${i.slug}`} onClick={close} className="font-bold leading-tight hover:text-leaf">{i.name}</Link>
-                      <p className="font-bold">{money(i.price_cents * i.qty)}</p>
+                      <Link href={`/products/${i.slug}`} onClick={close} className="font-bold leading-tight hover:text-leaf truncate">{i.name}</Link>
+                      <p className="shrink-0 font-bold">{money(i.price_cents * i.qty)}</p>
                     </div>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center rounded-full border border-ink/15">
@@ -107,7 +107,7 @@ export default function CartDrawer() {
         </div>
 
         {mounted && items.length > 0 && (
-          <div className="space-y-3 border-t border-ink/10 bg-white px-6 py-5">
+          <div className="space-y-3 border-t border-ink/10 bg-white px-4 sm:px-6 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <div className="flex justify-between text-lg font-bold"><span>Subtotal</span><span>{money(subtotal)}</span></div>
             <p className="text-xs opacity-60">Shipping and discount codes are applied at checkout.</p>
             <Link href="/checkout" onClick={close} className="btn btn-primary w-full">Checkout →</Link>

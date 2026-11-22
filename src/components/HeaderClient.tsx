@@ -67,7 +67,7 @@ export default function HeaderClient({ user }: { user: User }) {
   return (
     <>
       <header ref={header} className="sticky top-0 z-50 border-b border-ink/10 bg-cream/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-5 py-2.5 sm:py-3">
           <Link href="/" aria-label="Dehqan Farms home"><Logo /></Link>
           <nav className="hidden items-center gap-5 text-[.85rem] font-bold text-forest xl:flex">
             {NAV.map((n) => <Link key={n.href} href={n.href} className="nav-link">{n.label}</Link>)}
@@ -112,22 +112,22 @@ function MobileMenu({ user, onClose }: { user: User; onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div ref={root} role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent className="grain fixed inset-0 z-[65] flex flex-col overflow-y-auto bg-forest p-6 text-cream">
+    <div ref={root} role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent className="grain fixed inset-0 z-[65] flex flex-col overflow-y-auto bg-forest px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-cream">
       <div className="flex items-center justify-between">
         <Logo light />
-        <button onClick={onClose} className="grid h-12 w-12 place-items-center rounded-full border border-cream/40" aria-label="Close menu"><CloseIcon /></button>
+        <button onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full border border-cream/40" aria-label="Close menu"><CloseIcon /></button>
       </div>
-      <nav className="mt-10 flex flex-col gap-1">
+      <nav className="mt-8 flex flex-col gap-1">
         {[...NAV, ...EXTRA, { href: "/wishlist", label: "Wishlist", ar: "المفضلة" }].map((n) => (
           <div key={n.href} className="overflow-hidden">
-            <Link data-menu-item href={n.href} onClick={onClose} className="flex items-baseline justify-between gap-4 border-b border-cream/10 py-1.5 active:text-gold">
-              <span className="font-display text-3xl font-bold leading-tight">{n.label}</span>
-              <span className="font-ar text-lg text-gold" lang="ar">{n.ar}</span>
+            <Link data-menu-item href={n.href} onClick={onClose} className="flex items-baseline justify-between gap-4 border-b border-cream/10 py-2 active:text-gold">
+              <span className="font-display text-2xl sm:text-3xl font-bold leading-tight">{n.label}</span>
+              <span className="font-ar text-base sm:text-lg text-gold" lang="ar">{n.ar}</span>
             </Link>
           </div>
         ))}
       </nav>
-      <div className="mt-auto flex flex-wrap gap-3 text-sm font-bold" data-menu-item>
+      <div className="mt-auto flex flex-wrap gap-3 pt-6 text-sm font-bold" data-menu-item>
         {user ? (
           <>
             <Link href="/account" onClick={onClose} className="btn bg-cream text-ink">My account</Link>

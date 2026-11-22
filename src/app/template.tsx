@@ -1,37 +1,26 @@
 "use client";
 import { useRef, useState } from "react";
 import gsap from "gsap";
-import Logo from "@/components/Logo";
 import { useIsoLayoutEffect } from "@/lib/useIsoLayoutEffect";
 
 let firstLoad = true;
 
-/** Page transition: a curved colour panel sweeps up off the new page on every client-side navigation. */
+/** Subtle, fast page entrance so navigation feels crisp and instant without blocking clicks. */
 export default function Template({ children }: { children: React.ReactNode }) {
   const [isFirst] = useState(() => firstLoad);
-  const wipe = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
 
   useIsoLayoutEffect(() => {
     firstLoad = false;
-    if (isFirst) return;
-    const tl = gsap.timeline();
-    tl.set(wipe.current, { yPercent: 0, autoAlpha: 1 })
-      .from(wipe.current!.querySelector("[data-wipe-logo]"), { scale: 0.6, opacity: 0, duration: 0.25, ease: "back.out(2)" })
-      .to(wipe.current, { yPercent: -120, duration: 0.75, ease: "expo.inOut" }, "+=0.05")
-      .set(wipe.current, { autoAlpha: 0 });
-    return () => { tl.kill(); };
+    if (isFirst || !wrap.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tween = gsap.fromTo(
+      wrap.current,
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power2.out", clearProps: "transform,opacity" }
+    );
+    return () => { tween.kill(); };
   }, [isFirst]);
 
-  return (
-    <>
-      <div
-        ref={wipe} aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 -bottom-[15vh] top-0 z-[75] grid place-items-center bg-forest [border-radius:0_0_50%_50%/0_0_15vh_15vh]"
-        style={{ visibility: isFirst ? "hidden" : "visible" }}
-      >
-        <span data-wipe-logo className="scale-150"><Logo light /></span>
-      </div>
-      {children}
-    </>
-  );
+  return <div ref={wrap}>{children}</div>;
 }

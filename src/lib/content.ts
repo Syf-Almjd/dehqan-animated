@@ -47,8 +47,8 @@ export const SHILAJIT_SPECS: Spec[] = [
 ];
 
 export const REGIONS = [
-  { name: "Kandahar", name_ar: "قندهار", what: "World-famous raisins", what_ar: "الزبيب المشهور عالمياً", img: "/products/golden-raisins.jpg", href: "/products?category=raisins" },
-  { name: "Herat", name_ar: "هرات", what: "Grade A+ saffron – red gold", what_ar: "زعفران +A – الذهب الأحمر", img: "/products/saffron-front.jpg", href: "/products?category=saffron" },
-  { name: "Badakhshan", name_ar: "بدخشان", what: "Mountain honey & Shilajit", what_ar: "العسل الجبلي والشيلاجيت", img: "/products/shilajit.jpg", href: "/products?category=shilajit" },
-  { name: "Takhar", name_ar: "تخار", what: "High-meadow mountain honey", what_ar: "عسل المروج الجبلية", img: "/products/honey-golden.jpg", href: "/products?category=honey" },
+  { name: "Kandahar", name_ar: "قندهار", what: "World-famous raisins", what_ar: "الزبيب المشهور عالمياً", img: "/products/hd/golden-raisins-macro.jpg", href: "/products?category=raisins" },
+  { name: "Herat", name_ar: "هرات", what: "Grade A+ saffron – red gold", what_ar: "زعفران +A – الذهب الأحمر", img: "/products/herati-saffron-1.jpg", href: "/products?category=saffron" },
+  { name: "Badakhshan", name_ar: "بدخشان", what: "Mountain honey & Shilajit", what_ar: "العسل الجبلي والشيلاجيت", img: "/products/hd/badakhshan-peaks.jpg", href: "/products?category=shilajit" },
+  { name: "Takhar", name_ar: "تخار", what: "High-meadow mountain honey", what_ar: "عسل المروج الجبلية", img: "/products/hd/honey-dipper.jpg", href: "/products?category=honey" },
 ];

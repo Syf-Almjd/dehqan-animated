@@ -25,31 +25,31 @@ export default function CartPage() {
     );
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12">
-      <h1 className="font-display text-6xl font-bold">Your cart</h1>
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
-        <ul className="space-y-4">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-5 sm:py-12">
+      <h1 className="font-display text-4xl font-bold text-forest sm:text-5xl lg:text-6xl">Your cart</h1>
+      <div className="mt-6 sm:mt-8 grid gap-6 sm:gap-8 lg:grid-cols-[1fr_380px]">
+        <ul className="space-y-3 sm:space-y-4">
           {items.map((i) => (
-            <li key={i.id} className="card flex gap-4 p-4">
-              <Link href={`/products/${i.slug}`} className="w-24 shrink-0 sm:w-32"><ProductVisual p={i} className="aspect-square rounded-2xl" /></Link>
-              <div className="flex flex-1 flex-col justify-between">
-                <div className="flex justify-between gap-3">
-                  <Link href={`/products/${i.slug}`} className="font-display text-xl font-bold leading-tight hover:text-leaf">{i.name}</Link>
-                  <p className="font-bold">{money(i.price_cents * i.qty)}</p>
+            <li key={i.id} className="card flex gap-3 sm:gap-4 p-3.5 sm:p-4">
+              <Link href={`/products/${i.slug}`} className="w-20 shrink-0 sm:w-28"><ProductVisual p={i} className="aspect-square rounded-xl sm:rounded-2xl" /></Link>
+              <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
+                <div className="flex items-start justify-between gap-2.5">
+                  <Link href={`/products/${i.slug}`} className="font-display text-base sm:text-xl font-bold leading-tight text-forest hover:text-leaf truncate">{i.name}</Link>
+                  <p className="shrink-0 text-sm sm:text-base font-bold text-forest">{money(i.price_cents * i.qty)}</p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center rounded-full border border-ink/15">
+                  <div className="flex items-center rounded-full border border-ink/15 bg-white">
                     <button className="h-9 w-9 font-bold" onClick={() => setQty(i.id, i.qty - 1)} aria-label="Decrease">−</button>
                     <span className="w-7 text-center text-sm font-bold">{i.qty}</span>
                     <button className="h-9 w-9 font-bold" onClick={() => setQty(i.id, i.qty + 1)} aria-label="Increase">+</button>
                   </div>
-                  <button onClick={() => remove(i.id)} className="text-sm font-semibold underline opacity-60 hover:opacity-100">Remove</button>
+                  <button onClick={() => remove(i.id)} className="text-xs sm:text-sm font-semibold underline opacity-60 hover:opacity-100">Remove</button>
                 </div>
               </div>
             </li>
           ))}
         </ul>
-        <aside className="card h-fit space-y-3 bg-white p-6 lg:sticky lg:top-24">
+        <aside className="card h-fit space-y-3 bg-white p-5 sm:p-6 lg:sticky lg:top-24">
           <h2 className="font-display text-2xl font-bold">Summary</h2>
           {toFree > 0 ? (
             <div>

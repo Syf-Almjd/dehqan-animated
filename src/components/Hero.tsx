@@ -71,41 +71,41 @@ export default function Hero({ rating }: { rating?: { avg: number; count: number
 
   return (
     <section ref={root} data-hero className="grain relative overflow-hidden bg-forest text-cream">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 lg:grid-cols-[1.05fr_1fr] lg:pt-20">
-        <div data-hero-copy className="order-2 lg:order-1">
+      <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 pb-12 pt-6 sm:gap-10 sm:px-5 sm:pb-16 sm:pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-16">
+        <div data-hero-copy className="order-2 min-w-0 lg:order-1">
           <p data-hero-fade className="eyebrow">{BRAND.company} · Export catalogue 2026</p>
-          <h1 className="mt-5" style={{ perspective: 800 }}>
+          <h1 className="mt-3 sm:mt-5" style={{ perspective: 800 }}>
             <span className="block overflow-hidden pb-[0.08em]">
-              <span data-line className="font-display block text-[clamp(3.4rem,8.5vw,7.5rem)] font-bold leading-[.95]">
+              <span data-line className="font-display block text-[clamp(2.6rem,8.5vw,7rem)] font-bold leading-[.96]">
                 <span className="text-gold">Dehqan</span> Farms
               </span>
             </span>
             <span className="block overflow-hidden">
-              <span data-line className="font-ar block text-[clamp(2.4rem,5.5vw,4.6rem)] leading-[1.35]" lang="ar" dir="rtl" style={{ textAlign: "left" }}>
+              <span data-line className="font-ar block text-[clamp(1.9rem,5.5vw,4.2rem)] leading-[1.35]" lang="ar" dir="rtl" style={{ textAlign: "left" }}>
                 <span className="text-gold">دهقان</span> فارمز
               </span>
             </span>
           </h1>
-          <div data-hero-fade className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span data-rule className="h-px w-16 origin-left bg-gold" />
+          <div data-hero-fade className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 sm:mt-5 sm:gap-x-4">
+            <span data-rule className="h-px w-10 sm:w-16 origin-left bg-gold" />
             <span className="text-gold">◆</span>
-            <p className="font-display text-xl italic">{BRAND.tagline}</p>
-            <p className="font-ar text-xl text-gold" lang="ar">{BRAND.tagline_ar}</p>
+            <p className="font-display text-lg sm:text-xl italic">{BRAND.tagline}</p>
+            <p className="font-ar text-lg sm:text-xl text-gold" lang="ar">{BRAND.tagline_ar}</p>
           </div>
-          <p data-hero-fade className="mt-6 max-w-lg text-lg leading-relaxed text-cream/80">{BRAND.intro}</p>
-          <p data-hero-fade className="font-ar mt-3 max-w-lg text-lg leading-loose text-cream/60" lang="ar" dir="rtl">{BRAND.intro_ar}</p>
-          <div data-hero-fade className="mt-8 flex flex-wrap gap-3">
+          <p data-hero-fade className="mt-4 max-w-lg text-base sm:text-lg leading-relaxed text-cream/80 sm:mt-6">{BRAND.intro}</p>
+          <p data-hero-fade className="font-ar mt-2.5 max-w-lg text-base sm:text-lg leading-loose text-cream/65" lang="ar" dir="rtl">{BRAND.intro_ar}</p>
+          <div data-hero-fade className="mt-6 flex flex-wrap gap-3 sm:mt-8">
             <Magnetic><Link href="/products" className="btn btn-gold">Shop the harvest →</Link></Magnetic>
-            <Magnetic><Link href="/wholesale" className="btn border-cream/30 text-cream hover:border-gold hover:bg-cream/5">Wholesale & export</Link></Magnetic>
+            <Magnetic><Link href="/wholesale" className="btn border-cream/30 text-cream hover:border-gold hover:bg-cream/5">Wholesale &amp; export</Link></Magnetic>
           </div>
           {rating && (
-            <p data-hero-fade className="mt-7 flex items-center gap-2 text-sm font-bold">
+            <p data-hero-fade className="mt-6 flex items-center gap-2 text-sm font-bold sm:mt-7">
               <Stars value={rating.avg} /> <b>{rating.avg.toFixed(1)}</b> <span className="opacity-60">from {rating.count} reviews</span>
             </p>
           )}
         </div>
 
-        <div className="relative order-1 mx-auto h-[380px] w-full max-w-[560px] sm:h-[480px] lg:order-2 lg:h-[600px]" style={{ perspective: 1200 }}>
+        <div className="relative order-1 mx-auto h-[270px] w-full max-w-[540px] sm:h-[420px] lg:order-2 lg:h-[580px]" style={{ perspective: 1200 }}>
           <div ref={stage} className="relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
             {ARCHES.map((a, i) => (
               <div key={a.src} data-arch className={`absolute ${a.cls}`} style={{ transformStyle: "preserve-3d" }}>

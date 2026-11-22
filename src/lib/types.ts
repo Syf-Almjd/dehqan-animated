@@ -29,6 +29,7 @@ export type Product = {
   origin_ar: string | null;
   unit: string | null;
   gallery: string[] | null;
+  video_url?: string | null;
   price_cents: number;
   compare_at_cents: number | null;
   category_id: string | null;
@@ -47,6 +48,7 @@ export type CardProduct = Pick<Product, "id" | "slug" | "name" | "price_cents" |
   name_ar?: string | null;
   unit?: string | null;
   origin?: string | null;
+  video_url?: string | null;
   category?: { name: string; slug: string; name_ar?: string | null } | null;
   rating?: Rating | null;
 };
@@ -54,7 +56,7 @@ export type CardProduct = Pick<Product, "id" | "slug" | "name" | "price_cents" |
 export const toCard = (p: CardProduct): CardProduct => ({
   id: p.id, slug: p.slug, name: p.name, price_cents: p.price_cents, compare_at_cents: p.compare_at_cents,
   art_kind: p.art_kind, color: p.color, image_url: p.image_url, stock: p.stock, category: p.category ?? null, rating: p.rating ?? null,
-  name_ar: p.name_ar ?? null, unit: p.unit ?? null, origin: p.origin ?? null,
+  name_ar: p.name_ar ?? null, unit: p.unit ?? null, origin: p.origin ?? null, video_url: p.video_url ?? null,
 });
 
 export type Review = {

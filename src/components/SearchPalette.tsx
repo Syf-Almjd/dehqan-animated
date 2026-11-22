@@ -76,41 +76,42 @@ function Palette({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div ref={root} role="dialog" aria-modal="true" aria-label="Search products" className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]" onKeyDown={onKey}>
+    <div ref={root} role="dialog" aria-modal="true" aria-label="Search products" className="fixed inset-0 z-[70] flex items-start justify-center px-3 pt-4 sm:px-4 sm:pt-[12vh]" onKeyDown={onKey}>
       <div data-backdrop className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={onClose} />
       <div data-box className="card relative w-full max-w-xl overflow-hidden shadow-[0_30px_60px_-30px_rgba(18,51,33,.6)]">
-        <div className="flex items-center gap-3 border-b border-ink/10 px-5 py-4">
-          <SearchIcon className="h-5 w-5 shrink-0" />
+        <div className="flex items-center gap-2.5 sm:gap-3 border-b border-ink/10 px-4 sm:px-5 py-3.5 sm:py-4">
+          <SearchIcon className="h-5 w-5 shrink-0 text-forest" />
           <input
             ref={input} value={q} onChange={(e) => { setQ(e.target.value); setLoading(true); }}
-            placeholder="Search raisins, saffron, honey… (English or عربي)" aria-label="Search"
+            placeholder="Search raisins, saffron, honey…" aria-label="Search"
             role="combobox" aria-expanded="true" aria-controls="search-results" aria-activedescendant={results[active] ? `res-${active}` : undefined}
-            className="flex-1 bg-transparent text-lg font-semibold outline-none placeholder:text-ink/35"
+            className="min-w-0 flex-1 bg-transparent text-base sm:text-lg font-semibold outline-none placeholder:text-ink/35"
           />
-          <kbd className="rounded-md border border-ink/20 px-1.5 py-0.5 text-[11px] font-bold opacity-60">ESC</kbd>
+          <kbd className="hidden sm:inline rounded-md border border-ink/20 px-1.5 py-0.5 text-[11px] font-bold opacity-60">ESC</kbd>
+          <button type="button" onClick={onClose} className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15 text-sm font-bold sm:hidden" aria-label="Close search">✕</button>
         </div>
-        <p className="px-5 pt-3 text-xs font-bold uppercase tracking-wider opacity-45">{q ? (loading ? "Searching…" : `${results.length} result${results.length === 1 ? "" : "s"}`) : "Popular right now"}</p>
-        <ul id="search-results" role="listbox" data-lenis-prevent className="max-h-[50vh] overflow-y-auto p-2">
+        <p className="px-4 sm:px-5 pt-3 text-xs font-bold uppercase tracking-wider opacity-45">{q ? (loading ? "Searching…" : `${results.length} result${results.length === 1 ? "" : "s"}`) : "Popular right now"}</p>
+        <ul id="search-results" role="listbox" data-lenis-prevent className="max-h-[55vh] overflow-y-auto p-2">
           {results.map((p, i) => (
             <li key={p.id} id={`res-${i}`} role="option" aria-selected={i === active} data-result>
               <Link
                 href={`/products/${p.slug}`} onClick={onClose} onMouseEnter={() => setActive(i)}
-                className={`flex items-center gap-4 rounded-2xl p-2 transition-colors ${i === active ? "bg-gold" : ""}`}
+                className={`flex items-center gap-3 sm:gap-4 rounded-2xl p-2 transition-colors ${i === active ? "bg-gold/80" : ""}`}
               >
-                <ProductVisual p={p} className="h-14 w-14 shrink-0 rounded-xl border border-ink/15" />
-                <div className="flex-1">
-                  <p className="font-bold leading-tight">{p.name}</p>
-                  <p className="text-sm opacity-60">{p.category?.name}</p>
+                <ProductVisual p={p} className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 rounded-xl border border-ink/15" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-bold leading-tight">{p.name}</p>
+                  <p className="truncate text-xs sm:text-sm opacity-60">{p.category?.name}</p>
                 </div>
-                <span className="font-bold">{money(p.price_cents)}</span>
-                <ArrowIcon className={`h-4 w-4 transition-transform ${i === active ? "translate-x-0" : "-translate-x-2 opacity-0"}`} />
+                <span className="shrink-0 text-sm sm:text-base font-bold">{money(p.price_cents)}</span>
+                <ArrowIcon className={`hidden sm:block h-4 w-4 transition-transform ${i === active ? "translate-x-0" : "-translate-x-2 opacity-0"}`} />
               </Link>
             </li>
           ))}
-          {q && !loading && results.length === 0 && <li className="p-6 text-center font-semibold opacity-60">No matches for “{q}”. Try “raisins” or “saffron”.</li>}
+          {q && !loading && results.length === 0 && <li className="p-6 text-center text-sm font-semibold opacity-60">No matches for “{q}”. Try “raisins” or “saffron”.</li>}
         </ul>
         {q && (
-          <button onClick={() => go(`/products?q=${encodeURIComponent(q)}`)} className="w-full border-t border-ink/10 px-5 py-3 text-left text-sm font-bold hover:bg-gold">
+          <button onClick={() => go(`/products?q=${encodeURIComponent(q)}`)} className="w-full border-t border-ink/10 px-4 sm:px-5 py-3 text-left text-sm font-bold hover:bg-gold">
             See all results for “{q}” →
           </button>
         )}

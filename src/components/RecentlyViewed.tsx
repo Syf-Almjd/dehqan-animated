@@ -13,9 +13,9 @@ export default function RecentlyViewed({ current }: { current: CardProduct }) {
   const others = items.filter((i) => i.id !== current.id).slice(0, 4);
   if (!mounted || others.length === 0) return null;
   return (
-    <section className="mt-24">
-      <h2 className="font-display text-4xl font-bold">Recently viewed</h2>
-      <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">{others.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+    <section className="mt-16 sm:mt-24">
+      <h2 className="font-display text-3xl sm:text-4xl font-bold text-forest">Recently viewed</h2>
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">{others.map((p) => <ProductCard key={p.id} p={p} />)}</div>
     </section>
   );
 }

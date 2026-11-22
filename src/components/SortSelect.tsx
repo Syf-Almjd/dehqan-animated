@@ -12,7 +12,7 @@ export default function SortSelect({ value, base }: { value: string; base: Recor
         if (e.target.value === "newest") p.delete("sort");
         router.push(`/products${p.size ? `?${p}` : ""}`, { scroll: false });
       }}
-      className="input !w-auto cursor-pointer !py-2 font-semibold"
+      className="input w-full sm:!w-auto cursor-pointer !py-2.5 font-semibold"
     >
       <option value="newest">Newest</option>
       <option value="rating">Top rated</option>
