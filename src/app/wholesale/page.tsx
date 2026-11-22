@@ -2,6 +2,7 @@ import Image from "next/image";
 import InquiryForm from "@/components/InquiryForm";
 import SectionHeading from "@/components/SectionHeading";
 import StepsAndPackaging from "@/components/StepsAndPackaging";
+import { CheckIcon } from "@/components/Icons";
 import { Reveal, RevealGroup } from "@/components/Reveal";
 import { getProducts } from "@/lib/queries";
 import { BRAND } from "@/lib/data";
@@ -35,11 +36,11 @@ export default async function Wholesale({ searchParams }: { searchParams: Promis
           <h2 className="font-display mt-2 text-3xl sm:text-4xl font-bold text-forest md:text-5xl">Send your inquiry</h2>
           <span className="gold-rule mt-4" />
           <p className="mt-4 sm:mt-5 text-base sm:text-lg text-ink/70">Tell us the products, grades and quantities you need. We’ll send samples and a competitive offer, then agree specifications, grades and packaging to suit you.</p>
-          <ul className="mt-5 sm:mt-6 space-y-2 text-sm font-bold text-forest">
-            <li>✓ Direct from farmers – no middlemen</li>
-            <li>✓ Sorted &amp; graded by size, colour and quality</li>
-            <li>✓ Cartons or bags, any size, private labelling</li>
-            <li>✓ Samples and specifications on request</li>
+          <ul className="mt-5 sm:mt-6 space-y-2.5 text-sm font-bold text-forest">
+            <li className="flex items-center gap-2"><CheckIcon className="h-4 w-4 shrink-0 text-gold" /><span>Direct from farmers – no middlemen</span></li>
+            <li className="flex items-center gap-2"><CheckIcon className="h-4 w-4 shrink-0 text-gold" /><span>Sorted &amp; graded by size, colour and quality</span></li>
+            <li className="flex items-center gap-2"><CheckIcon className="h-4 w-4 shrink-0 text-gold" /><span>Cartons or bags, any size, private labelling</span></li>
+            <li className="flex items-center gap-2"><CheckIcon className="h-4 w-4 shrink-0 text-gold" /><span>Samples and specifications on request</span></li>
           </ul>
         </Reveal>
         <Reveal delay={0.08}><InquiryForm products={products.map((p) => ({ slug: p.slug, name: p.name }))} initialProduct={product} /></Reveal>

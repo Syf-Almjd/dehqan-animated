@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import OrderTimeline from "@/components/OrderTimeline";
+import { CheckCircleIcon } from "@/components/Icons";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { BRAND } from "@/lib/data";
@@ -18,7 +19,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
     return (
       <div className="mx-auto max-w-2xl px-4 py-12 sm:px-5 sm:py-16">
         <div className="card p-6 sm:p-10 text-center">
-          <p className="text-5xl sm:text-6xl">🎉</p>
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-mint/15 text-mint">
+            <CheckCircleIcon className="h-9 w-9" />
+          </div>
           <h1 className="font-display mt-3 text-3xl sm:text-5xl font-bold text-forest">Order received!</h1>
           <p className="font-ar mt-1.5 text-xl sm:text-2xl text-gold" lang="ar">شكراً لطلبكم، سنتواصل معكم قريباً</p>
           <p className="mt-3 inline-block rounded-full bg-parchment px-4 py-1.5 font-mono text-sm font-bold text-forest">
@@ -47,7 +50,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-5 sm:py-16">
       {isNew ? (
         <>
-          <p className="text-5xl sm:text-6xl">🎉</p>
+          <div className="grid h-14 w-14 place-items-center rounded-full bg-mint/15 text-mint">
+            <CheckCircleIcon className="h-8 w-8" />
+          </div>
           <h1 className="font-display mt-3 text-4xl sm:text-6xl font-bold text-forest">Order placed!</h1>
           <p className="mt-2 text-sm sm:text-base opacity-70">Thanks{o.shipping.name ? `, ${o.shipping.name.split(" ")[0]}` : ""}! We&apos;ll email {o.shipping.email} when it ships.</p>
         </>

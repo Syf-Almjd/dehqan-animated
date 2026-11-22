@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, PlayIcon, ZoomInIcon } from "./Icons";
+import { lockScroll } from "@/lib/lenis";
 import { useIsoLayoutEffect } from "@/lib/useIsoLayoutEffect";
 
 type MediaItem =
@@ -35,6 +38,22 @@ export default function ProductGallery({
 
   const goNext = () => setActive((i) => (i + 1) % mediaList.length);
   const goPrev = () => setActive((i) => (i - 1 + mediaList.length) % mediaList.length);
+
+  // Lock background scroll & enable Escape / Arrow keys when lightbox is open
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    lockScroll(true);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxOpen(false);
+      else if (e.key === "ArrowRight") setActive((i) => (i + 1) % mediaList.length);
+      else if (e.key === "ArrowLeft") setActive((i) => (i - 1 + mediaList.length) % mediaList.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      lockScroll(false);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [lightboxOpen, mediaList.length]);
 
   // Cross-fade animation between slides when changing active photo
   useIsoLayoutEffect(() => {
@@ -103,7 +122,7 @@ export default function ProductGallery({
     };
   }, [isVideo]);
 
-  // Mobile swipe listeners
+  // Touch swipe listeners
   const onTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
     touchStartY.current = e.touches[0].clientY;
@@ -189,7 +208,7 @@ export default function ProductGallery({
                 className={`absolute left-2.5 ${isVideo ? "top-[42%]" : "top-1/2"} -translate-y-1/2 z-10 grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-full bg-forest/80 text-cream backdrop-blur transition-all hover:bg-gold hover:text-forest active:scale-90`}
                 aria-label="Previous photo"
               >
-                <span className="text-lg leading-none">‹</span>
+                <ChevronLeftIcon className="h-5 w-5" />
               </button>
               <button
                 type="button"
@@ -200,7 +219,7 @@ export default function ProductGallery({
                 className={`absolute right-2.5 ${isVideo ? "top-[42%]" : "top-1/2"} -translate-y-1/2 z-10 grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-full bg-forest/80 text-cream backdrop-blur transition-all hover:bg-gold hover:text-forest active:scale-90`}
                 aria-label="Next photo"
               >
-                <span className="text-lg leading-none">›</span>
+                <ChevronRightIcon className="h-5 w-5" />
               </button>
             </>
           )}
@@ -208,19 +227,19 @@ export default function ProductGallery({
           {/* Bottom badges — hidden on video so native video controls aren't obstructed */}
           {!isVideo && (
             <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2">
-              <span className="hidden md:inline-flex rounded-full bg-cream/90 px-2.5 py-1 text-[11px] font-bold text-forest shadow-xs backdrop-blur">
-                ⌕ Hover to zoom
+              <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-cream/90 px-2.5 py-1 text-[11px] font-bold text-forest shadow-xs backdrop-blur">
+                <ZoomInIcon className="h-3.5 w-3.5" /> Hover to zoom · Click to expand
               </span>
-              <span className="md:hidden inline-flex items-center gap-1 rounded-full bg-cream/90 px-2.5 py-1 text-[11px] font-bold text-forest shadow-xs backdrop-blur">
-                <span>🔍</span> Tap to expand
+              <span className="md:hidden inline-flex items-center gap-1.5 rounded-full bg-cream/90 px-2.5 py-1 text-[11px] font-bold text-forest shadow-xs backdrop-blur">
+                <ZoomInIcon className="h-3.5 w-3.5" /> Tap to expand
               </span>
             </div>
           )}
 
           <div className={`pointer-events-none absolute ${isVideo ? "top-3 right-3" : "bottom-3 right-3"} flex items-center gap-1.5`}>
             {isVideo && (
-              <span className="rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold text-forest shadow-xs">
-                ▶ Video
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold text-forest shadow-xs">
+                <PlayIcon className="h-3 w-3" /> Video
               </span>
             )}
             {mediaList.length > 1 && (
@@ -255,8 +274,8 @@ export default function ProductGallery({
                   {item.poster && (
                     <Image src={item.poster} alt="" fill sizes="80px" className="object-cover opacity-55" />
                   )}
-                  <span className="relative z-10 grid h-7 w-7 place-items-center rounded-full bg-gold text-forest text-xs font-bold shadow">
-                    ▶
+                  <span className="relative z-10 grid h-7 w-7 place-items-center rounded-full bg-gold text-forest shadow">
+                    <PlayIcon className="h-3.5 w-3.5 translate-x-[0.5px]" />
                   </span>
                 </div>
               )}
@@ -265,68 +284,121 @@ export default function ProductGallery({
         </div>
       )}
 
-      {/* Lightbox Modal for mobile and desktop full resolution inspection */}
-      {lightboxOpen && currentMedia?.type === "image" && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 p-4 backdrop-blur-md"
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(false)}
-            className="absolute top-4 right-4 z-50 grid h-11 w-11 place-items-center rounded-full bg-white/20 text-white text-xl font-bold hover:bg-white/40 active:scale-95"
-            aria-label="Close full size view"
-          >
-            ✕
-          </button>
-          {mediaList.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  goPrev();
-                }}
-                className="absolute left-3 top-1/2 -translate-y-1/2 z-50 grid h-11 w-11 place-items-center rounded-full bg-white/20 text-white text-2xl font-bold hover:bg-white/40"
-                aria-label="Previous image"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  goNext();
-                }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 z-50 grid h-11 w-11 place-items-center rounded-full bg-white/20 text-white text-2xl font-bold hover:bg-white/40"
-                aria-label="Next image"
-              >
-                ›
-              </button>
-            </>
-          )}
+      {/* Full-screen Lightbox rendered into document.body via Portal */}
+      {lightboxOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="relative h-[82vh] w-[92vw] max-w-5xl"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${name} gallery`}
+            onClick={() => setLightboxOpen(false)}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+            className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-black/95 p-4 sm:p-8 backdrop-blur-md"
           >
-            <Image
-              src={currentMedia.src}
-              alt={name}
-              fill
-              sizes="100vw"
-              className="object-contain"
-              priority
-            />
-          </div>
-          <div className="absolute bottom-5 inset-x-0 text-center pointer-events-none">
-            <span className="rounded-full bg-forest/85 px-4 py-1.5 text-xs font-bold text-cream backdrop-blur">
-              {name} · {active + 1} of {mediaList.length}
-            </span>
-          </div>
-        </div>
-      )}
+            {/* Top bar */}
+            <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 py-4 sm:px-6">
+              <span className="rounded-full bg-white/10 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-white backdrop-blur">
+                {name} · {active + 1} / {mediaList.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30 active:scale-95"
+                aria-label="Close full size view"
+              >
+                <CloseIcon className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Prev / Next arrows */}
+            {mediaList.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goPrev();
+                  }}
+                  className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-gold hover:text-forest active:scale-95"
+                  aria-label="Previous media"
+                >
+                  <ChevronLeftIcon className="h-6 w-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goNext();
+                  }}
+                  className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-gold hover:text-forest active:scale-95"
+                  aria-label="Next media"
+                >
+                  <ChevronRightIcon className="h-6 w-6" />
+                </button>
+              </>
+            )}
+
+            {/* Centered media stage */}
+            <div
+              className="relative h-[74vh] w-[92vw] max-w-5xl flex items-center justify-center"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {currentMedia.type === "image" ? (
+                <Image
+                  src={currentMedia.src}
+                  alt={name}
+                  fill
+                  sizes="100vw"
+                  className="object-contain"
+                  priority
+                />
+              ) : (
+                <video
+                  src={currentMedia.src}
+                  poster={currentMedia.poster}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  className="max-h-full max-w-full rounded-2xl object-contain"
+                />
+              )}
+            </div>
+
+            {/* Bottom thumbnail switcher inside lightbox */}
+            {mediaList.length > 1 && (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="mt-4 flex max-w-full gap-2 overflow-x-auto px-2 pb-[env(safe-area-inset-bottom)] no-scrollbar"
+              >
+                {mediaList.map((item, i) => (
+                  <button
+                    key={item.src}
+                    type="button"
+                    onClick={() => setActive(i)}
+                    aria-label={item.type === "video" ? "Watch video" : `View photo ${i + 1}`}
+                    className={`relative h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
+                      i === active ? "border-gold opacity-100 scale-105" : "border-transparent opacity-50 hover:opacity-90"
+                    }`}
+                  >
+                    {item.type === "image" ? (
+                      <Image src={item.src} alt="" fill sizes="56px" className="object-cover" />
+                    ) : (
+                      <div className="relative h-full w-full bg-forest flex items-center justify-center">
+                        {item.poster && <Image src={item.poster} alt="" fill sizes="56px" className="object-cover opacity-50" />}
+                        <PlayIcon className="relative z-10 h-3.5 w-3.5 text-gold" />
+                      </div>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

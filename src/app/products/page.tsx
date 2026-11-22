@@ -4,7 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import ProductCard from "@/components/ProductCard";
 import SortSelect from "@/components/SortSelect";
 import { Reveal, RevealGroup } from "@/components/Reveal";
-import { CloseIcon, SearchIcon } from "@/components/Icons";
+import { CloseIcon, SearchIcon, WheatIcon } from "@/components/Icons";
 import { getCategories, getProducts, PRICE_BANDS, type PriceBand, type Sort } from "@/lib/queries";
 import type { Category } from "@/lib/types";
 
@@ -150,7 +150,9 @@ export default async function Shop({ searchParams }: { searchParams: Promise<SP>
 
           {products.length === 0 ? (
             <div className="card mt-8 p-10 sm:p-12 text-center">
-              <p className="text-5xl">🌾</p>
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-parchment text-gold">
+                <WheatIcon className="h-7 w-7" />
+              </div>
               <p className="font-display mt-3 text-2xl sm:text-3xl font-bold">Nothing matched</p>
               <p className="mt-1 text-sm opacity-60">Try fewer filters or a different search.</p>
               <Link href="/products" className="btn btn-primary mt-6">Clear filters</Link>

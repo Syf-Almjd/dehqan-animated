@@ -1,15 +1,15 @@
 "use client";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
-import { CheckIcon } from "./Icons";
+import { CheckCircleIcon, CheckIcon, ReceiptIcon, SparklesIcon, TruckIcon } from "./Icons";
 import { useIsoLayoutEffect } from "@/lib/useIsoLayoutEffect";
 import type { OrderStatus } from "@/lib/types";
 
-const STEPS: { id: OrderStatus; label: string; icon: string }[] = [
-  { id: "pending", label: "Placed", icon: "🧾" },
-  { id: "paid", label: "Confirmed", icon: "✅" },
-  { id: "shipped", label: "Shipped", icon: "🚚" },
-  { id: "delivered", label: "Delivered", icon: "🎉" },
+const STEPS: { id: OrderStatus; label: string; icon: ReactNode }[] = [
+  { id: "pending", label: "Placed", icon: <ReceiptIcon className="h-4 w-4 sm:h-5 sm:w-5" /> },
+  { id: "paid", label: "Confirmed", icon: <CheckCircleIcon className="h-4 w-4 sm:h-5 sm:w-5" /> },
+  { id: "shipped", label: "Shipped", icon: <TruckIcon className="h-4 w-4 sm:h-5 sm:w-5" /> },
+  { id: "delivered", label: "Delivered", icon: <SparklesIcon className="h-4 w-4 sm:h-5 sm:w-5" /> },
 ];
 
 export default function OrderTimeline({ status }: { status: OrderStatus }) {
@@ -32,7 +32,7 @@ export default function OrderTimeline({ status }: { status: OrderStatus }) {
         <ol className="relative flex justify-between">
           {STEPS.map((s, i) => (
             <li key={s.id} className="flex w-0 flex-col items-center">
-              <span data-step className={`grid h-9 w-9 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-full border border-ink/15 text-sm sm:text-lg ${i <= idx ? "bg-mint text-white" : "bg-white"}`}>
+              <span data-step className={`grid h-9 w-9 sm:h-12 sm:w-12 shrink-0 place-items-center rounded-full border border-ink/15 ${i <= idx ? "bg-mint text-white" : "bg-white text-forest/60"}`}>
                 {i < idx ? <CheckIcon className="h-4 w-4 sm:h-5 sm:w-5" /> : s.icon}
               </span>
               <span className={`mt-2 whitespace-nowrap text-center text-[11px] sm:text-xs font-bold ${i <= idx ? "text-forest" : "opacity-45"}`}>{s.label}</span>

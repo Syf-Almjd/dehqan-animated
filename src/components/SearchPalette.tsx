@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import ProductVisual from "./ProductVisual";
-import { ArrowIcon, SearchIcon } from "./Icons";
+import { ArrowIcon, CloseIcon, SearchIcon } from "./Icons";
 import { useUI } from "@/store/ui";
 import { lockScroll } from "@/lib/lenis";
 import { money } from "@/lib/format";
@@ -88,7 +88,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             className="min-w-0 flex-1 bg-transparent text-base sm:text-lg font-semibold outline-none placeholder:text-ink/35"
           />
           <kbd className="hidden sm:inline rounded-md border border-ink/20 px-1.5 py-0.5 text-[11px] font-bold opacity-60">ESC</kbd>
-          <button type="button" onClick={onClose} className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15 text-sm font-bold sm:hidden" aria-label="Close search">✕</button>
+          <button type="button" onClick={onClose} className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-ink/15 text-forest sm:hidden" aria-label="Close search"><CloseIcon className="h-4 w-4" /></button>
         </div>
         <p className="px-4 sm:px-5 pt-3 text-xs font-bold uppercase tracking-wider opacity-45">{q ? (loading ? "Searching…" : `${results.length} result${results.length === 1 ? "" : "s"}`) : "Popular right now"}</p>
         <ul id="search-results" role="listbox" data-lenis-prevent className="max-h-[55vh] overflow-y-auto p-2">

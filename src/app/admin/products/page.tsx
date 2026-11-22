@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StarIcon } from "@/components/Icons";
 import { createClient } from "@/lib/supabase/server";
 import { deleteProduct } from "@/app/actions/admin";
 import { money } from "@/lib/format";
@@ -19,7 +20,12 @@ export default async function AdminProducts() {
               <tr key={p.id}>
                 <td className="p-4 font-bold">{p.name}</td><td>{p.category?.name ?? "—"}</td><td>{money(p.price_cents)}</td>
                 <td className={p.stock <= 5 ? "font-bold text-leaf" : ""}>{p.stock}</td>
-                <td>{p.active ? "Live" : "Hidden"}{p.featured && " ★"}</td>
+                <td className="whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5">
+                    {p.active ? "Live" : "Hidden"}
+                    {p.featured && <StarIcon filled className="h-3.5 w-3.5 text-gold" />}
+                  </span>
+                </td>
                 <td className="space-x-3 whitespace-nowrap p-4 text-right">
                   <Link href={`/admin/products/${p.id}`} className="font-bold underline">Edit</Link>
                   <form action={deleteProduct} className="inline"><input type="hidden" name="id" value={p.id} /><button className="font-bold text-leaf underline">Delete</button></form>

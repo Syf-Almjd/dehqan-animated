@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import ProfileForm from "@/components/ProfileForm";
+import { ArrowIcon, HeartIcon } from "@/components/Icons";
 import { Reveal, RevealGroup } from "@/components/Reveal";
 import { getCurrentUser, getMyOrders } from "@/lib/queries";
 import { logout } from "@/app/actions/auth";
@@ -17,14 +18,20 @@ export default async function Account() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-12">
       <Reveal>
-        <h1 className="font-display text-6xl font-bold md:text-7xl">Hey{user.name ? `, ${user.name.split(" ")[0]}` : ""} 👋</h1>
+        <h1 className="font-display text-6xl font-bold md:text-7xl">Hey{user.name ? `, ${user.name.split(" ")[0]}` : ""}</h1>
         <p className="mt-1 opacity-65">{user.email}</p>
       </Reveal>
       <RevealGroup className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
         {[["Orders", String(orders.length)], ["Total spent", money(spent)]].map(([l, v]) => (
           <div key={l} className="card p-5"><p className="label">{l}</p><p className="font-display text-3xl font-bold">{v}</p></div>
         ))}
-        <Link href="/wishlist" className="card p-5 transition-colors hover:bg-gold"><p className="label">Wishlist</p><p className="font-display text-3xl font-bold">♥ →</p></Link>
+        <Link href="/wishlist" className="card p-5 transition-colors hover:bg-gold">
+          <p className="label">Wishlist</p>
+          <span className="mt-1 inline-flex items-center gap-2 text-forest">
+            <HeartIcon filled className="h-6 w-6 text-leaf" />
+            <ArrowIcon className="h-5 w-5" />
+          </span>
+        </Link>
         <form action={logout} className="card grid p-5 transition-colors hover:bg-leaf hover:text-white"><button className="text-left"><p className="label">Done?</p><p className="font-display text-3xl font-bold">Sign out</p></button></form>
       </RevealGroup>
 

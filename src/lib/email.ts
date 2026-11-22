@@ -34,7 +34,7 @@ export async function sendOrderNotification(order: {
     .join("");
 
   const html = `
-<h2 style="color:#1a3a1a">🌾 New Order — ${orderId}</h2>
+<h2 style="color:#1a3a1a">New Order — ${orderId}</h2>
 <h3>Shipping details</h3>
 <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
   <tr><td style="padding:4px 8px;color:#666">Name</td><td style="padding:4px 8px"><b>${shipping.name}</b></td></tr>
@@ -71,7 +71,7 @@ export async function sendOrderNotification(order: {
   await createTransport().sendMail({
     from: `"Dehqan Farms" <${process.env.BREVO_SMTP_USER}>`,
     to: NOTIFY_TO,
-    subject: `🌾 New Order – ${orderId}`,
+    subject: `New Order – ${orderId}`,
     html,
     text,
   });
@@ -90,7 +90,7 @@ export async function sendInquiryNotification(inquiry: {
   const { name, company, email, phone, country, products, quantity, message } = inquiry;
 
   const html = `
-<h2 style="color:#1a3a1a">📬 New Wholesale Inquiry</h2>
+<h2 style="color:#1a3a1a">New Wholesale Inquiry</h2>
 <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
   <tr><td style="padding:4px 8px;color:#666">Name</td><td style="padding:4px 8px"><b>${name}</b></td></tr>
   ${company ? `<tr><td style="padding:4px 8px;color:#666">Company</td><td style="padding:4px 8px">${company}</td></tr>` : ""}
@@ -121,7 +121,7 @@ ${message ? `<h3>Message</h3><p style="font-family:sans-serif;font-size:14px;whi
   await createTransport().sendMail({
     from: `"Dehqan Farms" <${process.env.BREVO_SMTP_USER}>`,
     to: NOTIFY_TO,
-    subject: `📬 New Inquiry from ${name}${company ? ` – ${company}` : ""}`,
+    subject: `New Inquiry from ${name}${company ? ` – ${company}` : ""}`,
     html,
     text,
   });

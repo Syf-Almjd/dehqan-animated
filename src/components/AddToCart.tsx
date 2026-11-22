@@ -1,35 +1,40 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import gsap from "gsap";
 import HeartButton from "./HeartButton";
-import { MinusIcon, PlusIcon } from "./Icons";
+import { BagIcon, MinusIcon, PlusIcon } from "./Icons";
 import { useCart } from "@/store/cart";
 import { useUI } from "@/store/ui";
 import { flyToCart } from "@/lib/flyToCart";
 import { money } from "@/lib/format";
+import { useMounted } from "@/lib/useMounted";
 import { showHeader } from "./HeaderClient";
 import type { CardProduct } from "@/lib/types";
 
 export default function AddToCart({ product }: { product: CardProduct }) {
   const router = useRouter();
+  const mounted = useMounted();
   const add = useCart((s) => s.add);
   const setUI = useUI((s) => s.set);
   const [qty, setQty] = useState(1);
   const [busy, setBusy] = useState(false);
+  const [showBar, setShowBar] = useState(false);
   const main = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
   const out = product.stock === 0;
 
-  // Sticky add-to-cart bar once the main button scrolls out of view.
+  // Show the viewport-fixed sticky bar only once the main Add-to-Cart section scrolls above the viewport.
   useEffect(() => {
-    gsap.set(bar.current, { yPercent: 130 });
-    const io = new IntersectionObserver(([e]) => {
-      const show = !e.isIntersecting && e.boundingClientRect.top < 0;
-      gsap.to(bar.current, { yPercent: show ? 0 : 130, duration: 0.5, ease: show ? "expo.out" : "power3.in" });
-    });
-    io.observe(main.current!);
+    const el = main.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setShowBar(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      },
+      { threshold: 0 }
+    );
+    io.observe(el);
     return () => io.disconnect();
   }, []);
 
@@ -45,27 +50,27 @@ export default function AddToCart({ product }: { product: CardProduct }) {
     if (then === "checkout") router.push("/checkout");
   };
 
-  const stepper = (
-    <div className="inline-flex items-center rounded-full border border-ink/15 bg-white shadow-xs">
+  const renderStepper = (compact = false) => (
+    <div className={`inline-flex items-center rounded-full border border-ink/15 bg-white shadow-xs ${compact ? "h-11" : "h-11 lg:h-12"}`}>
       <button
         type="button"
-        className="grid h-11 w-11 place-items-center active:scale-95 transition-transform"
+        className={`grid place-items-center text-forest transition-transform active:scale-90 ${compact ? "h-11 w-9" : "h-11 w-10 lg:h-12 lg:w-10"}`}
         onClick={() => setQty((q) => Math.max(1, q - 1))}
         aria-label="Decrease quantity"
       >
-        <MinusIcon />
+        <MinusIcon className="h-4 w-4" />
       </button>
-      <span className="w-8 text-center text-sm sm:text-base font-bold" aria-live="polite">
+      <span className="w-7 text-center text-sm sm:text-base font-bold tabular-nums text-forest" aria-live="polite">
         {qty}
       </span>
       <button
         type="button"
-        className="grid h-11 w-11 place-items-center disabled:opacity-30 active:scale-95 transition-transform"
+        className={`grid place-items-center text-forest transition-transform disabled:opacity-30 active:scale-90 ${compact ? "h-11 w-9" : "h-11 w-10 lg:h-12 lg:w-10"}`}
         disabled={qty >= product.stock}
         onClick={() => setQty((q) => Math.min(product.stock, q + 1))}
         aria-label="Increase quantity"
       >
-        <PlusIcon />
+        <PlusIcon className="h-4 w-4" />
       </button>
     </div>
   );
@@ -73,38 +78,41 @@ export default function AddToCart({ product }: { product: CardProduct }) {
   return (
     <>
       <div ref={main} className="space-y-3">
-        {/* Mobile: clean 2-row layout so buttons never get squished; sm+: sleek single row */}
-        <div className="flex flex-wrap items-center gap-2.5 sm:flex-nowrap sm:gap-3">
-          <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-start">
-            {stepper}
-            <span className="text-xs font-bold text-leaf sm:hidden">
+        {/* Cleanly aligned controls: stacked 2-row on narrow phone & tight tablet columns, uniform 48px single row on desktop */}
+        <div className="flex flex-wrap items-center gap-2.5 lg:flex-nowrap lg:gap-3">
+          <div className="flex w-full items-center justify-between gap-3 lg:w-auto lg:justify-start">
+            {renderStepper()}
+            <span className="text-xs font-bold text-leaf lg:hidden">
               {out ? "Out of stock" : `${product.stock} in stock`}
             </span>
-            <div className="shrink-0 sm:hidden">
-              <HeartButton p={product} />
+            <div className="shrink-0 lg:hidden">
+              <HeartButton p={product} size="lg" />
             </div>
           </div>
           <button
             type="button"
             disabled={out}
             onClick={() => addToCart("drawer")}
-            className="btn btn-primary w-full sm:w-auto sm:flex-1 py-3.5 sm:py-3 text-sm sm:text-base"
+            className="btn btn-primary h-12 w-full lg:w-auto lg:flex-1 py-0 px-5 text-sm sm:text-base"
           >
-            {out ? "Sold out" : `Add to cart · ${money(product.price_cents * qty)}`}
+            <BagIcon className="h-4 w-4 shrink-0" />
+            <span>{out ? "Sold out" : `Add to cart · ${money(product.price_cents * qty)}`}</span>
           </button>
-          <div className="hidden shrink-0 sm:block">
-            <HeartButton p={product} />
+          <div className="hidden shrink-0 lg:inline-flex">
+            <HeartButton p={product} size="lg" />
           </div>
         </div>
+
         {!out && (
           <button
             type="button"
             onClick={() => addToCart("checkout")}
-            className="btn btn-dark w-full py-3.5 sm:py-3 text-sm sm:text-base font-bold"
+            className="btn btn-dark h-12 w-full py-0 text-sm sm:text-base font-bold"
           >
             Buy it now
           </button>
         )}
+
         {!out && product.stock <= 30 && (
           <p className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-leaf">
             <span className="relative flex h-2.5 w-2.5">
@@ -116,39 +124,47 @@ export default function AddToCart({ product }: { product: CardProduct }) {
         )}
       </div>
 
-      {/* Sticky Bottom Bar on mobile/desktop */}
-      <div
-        ref={bar}
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 px-4 py-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur shadow-[0_-10px_25px_rgba(0,0,0,0.08)]"
-        aria-hidden={false}
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-4">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-            {product.image_url && (
-              <div className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-xl border border-ink/10 bg-white">
-                <Image src={product.image_url} alt="" fill sizes="48px" className="object-cover" />
-              </div>
-            )}
-            <div className="min-w-0">
-              <p className="font-display text-sm sm:text-base font-bold leading-tight truncate text-forest">
-                {product.name}
-              </p>
-              <p className="text-xs sm:text-sm font-bold text-ink/75">
-                {money(product.price_cents * qty)}
-              </p>
-            </div>
-          </div>
-          <div className="hidden sm:block">{stepper}</div>
-          <button
-            type="button"
-            disabled={out}
-            onClick={() => addToCart("drawer")}
-            className="btn btn-primary shrink-0 px-4 sm:px-6 py-2.5 text-xs sm:text-sm"
+      {/* Viewport-fixed Sticky Bottom Bar rendered via Portal into document.body so it NEVER floats inside a column */}
+      {mounted &&
+        createPortal(
+          <div
+            aria-hidden={!showBar}
+            className={`fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md shadow-[0_-10px_30px_rgba(18,51,33,0.08)] transition-all duration-300 ease-out ${
+              showBar ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
+            }`}
           >
-            {out ? "Sold out" : "Add to cart"}
-          </button>
-        </div>
-      </div>
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-5">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                {product.image_url && (
+                  <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-ink/10 bg-white">
+                    <Image src={product.image_url} alt="" fill sizes="44px" className="object-cover" />
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <p className="font-display truncate text-sm sm:text-base font-bold leading-tight text-forest">
+                    {product.name}
+                  </p>
+                  <p className="text-xs sm:text-sm font-bold text-ink/70">
+                    {money(product.price_cents * qty)}
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+                <div className="hidden sm:inline-flex">{renderStepper(true)}</div>
+                <button
+                  type="button"
+                  disabled={out}
+                  onClick={() => addToCart("drawer")}
+                  className="btn btn-primary h-11 py-0 px-4 sm:px-6 text-xs sm:text-sm"
+                >
+                  <BagIcon className="h-4 w-4 shrink-0" />
+                  <span>{out ? "Sold out" : "Add to cart"}</span>
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </>
   );
 }

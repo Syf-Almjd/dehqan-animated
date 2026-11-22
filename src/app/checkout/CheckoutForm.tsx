@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import ProductVisual from "@/components/ProductVisual";
+import { AlertIcon, BagIcon, BankIcon, CashIcon, LockIcon, TicketIcon } from "@/components/Icons";
 import { checkCoupon, placeOrder } from "@/app/actions/checkout";
 import { cartSubtotal, useCart } from "@/store/cart";
 import { money, totals } from "@/lib/format";
@@ -20,7 +21,7 @@ function BankTransferDetails() {
   return (
     <div className="mt-4 rounded-2xl border-2 border-gold/40 bg-gold/10 p-5 space-y-3">
       <p className="flex items-center gap-2 text-sm font-bold text-forest">
-        <span className="text-lg">🏦</span> Demo Bank Transfer Details
+        <BankIcon className="h-4 w-4 shrink-0 text-gold" /> Demo Bank Transfer Details
       </p>
       <div className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
         <div>
@@ -48,8 +49,9 @@ function BankTransferDetails() {
           <p className="font-mono font-semibold text-ink">Your order number</p>
         </div>
       </div>
-      <p className="text-xs text-ink/60 border-t border-gold/30 pt-3">
-        ⚠️ Please include your order reference in the payment description. Orders are processed after bank confirmation (1–3 business days).
+      <p className="flex items-start gap-2 text-xs text-ink/60 border-t border-gold/30 pt-3">
+        <AlertIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+        <span>Please include your order reference in the payment description. Orders are processed after bank confirmation (1–3 business days).</span>
       </p>
     </div>
   );
@@ -74,7 +76,9 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
   if (!items.length)
     return (
       <div className="py-24 text-center px-5">
-        <p className="text-6xl">🧺</p>
+        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-parchment text-forest">
+          <BagIcon className="h-8 w-8" />
+        </div>
         <p className="font-display mt-4 text-4xl font-bold">Nothing to check out</p>
         <Link href="/products" className="btn btn-primary mt-6">Go shopping</Link>
       </div>
@@ -148,7 +152,7 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
                 className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--gold)]"
               />
               <div>
-                <p className="font-bold">🏦 Bank Transfer</p>
+                <p className="flex items-center gap-2 font-bold text-forest"><BankIcon className="h-4 w-4 shrink-0 text-gold" /> Bank Transfer</p>
                 <p className="mt-0.5 text-xs text-ink/60">Transfer directly to our bank account. Order confirmed after payment clears.</p>
               </div>
             </label>
@@ -167,7 +171,7 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
                 className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--leaf)]"
               />
               <div>
-                <p className="font-bold">💵 Cash on delivery</p>
+                <p className="flex items-center gap-2 font-bold text-forest"><CashIcon className="h-4 w-4 shrink-0 text-leaf" /> Cash on delivery</p>
                 <p className="mt-0.5 text-xs text-ink/60">Pay in cash when your order arrives.</p>
               </div>
             </label>
@@ -195,7 +199,8 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
           <div className="border-t border-ink/10 pt-4">
             {coupon ? (
               <div className="flex items-center justify-between rounded-xl bg-mint/15 px-3 py-2 text-sm font-bold text-mint">
-                🎟 {coupon} <button onClick={() => { setCoupon(null); setDiscount(0); setCouponMsg(null); }} className="underline">Remove</button>
+                <span className="inline-flex items-center gap-1.5"><TicketIcon className="h-4 w-4 shrink-0" /> {coupon}</span>
+                <button onClick={() => { setCoupon(null); setDiscount(0); setCouponMsg(null); }} className="underline">Remove</button>
               </div>
             ) : (
               <form onSubmit={(e) => { e.preventDefault(); apply(code); }} className="flex gap-2">
@@ -216,7 +221,9 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
           <button form="checkout" disabled={pending} className="btn btn-primary w-full !py-4 text-base">
             {pending ? "Placing order…" : `Place order · ${money(t.total)}`}
           </button>
-          <p className="text-center text-xs opacity-50">🔒 Prices and stock are verified on our server.</p>
+          <p className="flex items-center justify-center gap-1.5 text-xs opacity-60">
+            <LockIcon className="h-3.5 w-3.5 shrink-0" /> Prices and stock are verified on our server.
+          </p>
         </aside>
       </div>
     </div>

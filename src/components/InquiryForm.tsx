@@ -1,5 +1,6 @@
 "use client";
 import { useActionState } from "react";
+import { WheatIcon } from "./Icons";
 import { sendInquiry } from "@/app/actions/site";
 import { BRAND } from "@/lib/data";
 
@@ -16,8 +17,10 @@ export default function InquiryForm({ products, initialProduct }: { products: { 
   if (state?.ok)
     return (
       <div className="card p-10 text-center">
-        <p className="text-5xl">🌾</p>
-        <p className="font-display mt-3 text-3xl font-bold text-forest">{state.message}</p>
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gold/15 text-gold">
+          <WheatIcon className="h-7 w-7" />
+        </span>
+        <p className="font-display mt-4 text-3xl font-bold text-forest">{state.message}</p>
         <p className="font-ar mt-2 text-xl text-gold" lang="ar">شكراً لكم، سنتواصل معكم قريباً</p>
       </div>
     );

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ProductVisual from "./ProductVisual";
-import { CloseIcon, MinusIcon, PlusIcon, TrashIcon } from "./Icons";
+import { BagIcon, CloseIcon, MinusIcon, PlusIcon, SparklesIcon, TrashIcon } from "./Icons";
 import { cartCount, cartSubtotal, useCart } from "@/store/cart";
 import { useUI } from "@/store/ui";
 import { FREE_SHIPPING_MIN, money } from "@/lib/format";
@@ -68,16 +68,24 @@ export default function CartDrawer() {
         </div>
 
         <div className="border-b border-ink/10 px-4 sm:px-6 py-3.5 sm:py-4">
-          <p className="text-xs sm:text-sm font-bold">{toFree > 0 ? <>You&apos;re <span className="text-leaf">{money(toFree)}</span> away from free shipping</> : "🎉 Free shipping unlocked!"}</p>
+          <p className="flex items-center gap-1.5 text-xs sm:text-sm font-bold">
+            {toFree > 0 ? (
+              <>You&apos;re <span className="text-leaf">{money(toFree)}</span> away from free shipping</>
+            ) : (
+              <><SparklesIcon className="h-4 w-4 text-mint shrink-0" /><span className="text-mint">Free shipping unlocked!</span></>
+            )}
+          </p>
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-ink/10"><div ref={meter} className="h-full w-0 rounded-full bg-mint" /></div>
         </div>
 
         <div data-lenis-prevent className="flex-1 overflow-y-auto px-4 sm:px-6 py-4">
           {mounted && items.length === 0 ? (
             <div className="grid h-full place-items-center text-center">
-              <div>
-                <p className="text-6xl">🧺</p>
-                <p className="font-display mt-3 text-2xl font-bold">Nothing in here yet</p>
+              <div className="flex flex-col items-center">
+                <span className="grid h-16 w-16 place-items-center rounded-full bg-forest/5 text-forest">
+                  <BagIcon className="h-8 w-8" />
+                </span>
+                <p className="font-display mt-4 text-2xl font-bold text-forest">Nothing in here yet</p>
                 <Link href="/products" onClick={close} className="btn btn-primary mt-6">Start shopping</Link>
               </div>
             </div>

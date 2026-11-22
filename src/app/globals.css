@@ -68,6 +68,11 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font-lato
   .card { border: 1px solid var(--line); border-radius: 22px; background: #fffdf8; }
   .card-lift { transition: box-shadow .35s, transform .35s; }
   .card-lift:hover { box-shadow: 0 28px 50px -28px rgba(18, 51, 33, .55); }
+
+  @media (max-width: 640px) {
+    .btn { padding: .8rem 1.3rem; font-size: .9rem; }
+    .input { font-size: 1rem; } /* Prevents iOS zoom on focus */
+  }
 }
 
 @keyframes float { 0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 2deg)); } }
@@ -105,10 +110,7 @@ details[open] .chev { transform: rotate(45deg); }
 
 /* ── Mobile-first global improvements ── */
 
-/* Touch targets: buttons and links at least 44px tall on mobile */
 @media (max-width: 640px) {
-  .btn { padding: .8rem 1.3rem; font-size: .9rem; }
-  .input { font-size: 1rem; } /* Prevents iOS zoom on focus */
   h1.font-display { word-break: break-word; }
 }
 

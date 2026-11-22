@@ -3,6 +3,7 @@ import ProductVisual from "./ProductVisual";
 import Tilt from "./Tilt";
 import Stars from "./Stars";
 import HeartButton from "./HeartButton";
+import { PlayIcon } from "./Icons";
 import QuickAdd from "./QuickAdd";
 import { money } from "@/lib/format";
 import { toCard, type CardProduct } from "@/lib/types";
@@ -32,8 +33,8 @@ export default function ProductCard({ p: full }: { p: CardProduct }) {
               </span>
             )}
             {p.video_url && (
-              <span className="rounded-full bg-gold/95 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-forest backdrop-blur shadow-xs">
-                ▶ Video
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold/95 px-2 py-0.5 text-[9px] sm:text-[10px] font-bold text-forest backdrop-blur shadow-xs">
+                <PlayIcon className="h-2.5 w-2.5" /> Video
               </span>
             )}
           </div>

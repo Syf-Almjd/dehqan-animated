@@ -1,5 +1,6 @@
 "use client";
 import { useActionState, useState } from "react";
+import { StarIcon } from "./Icons";
 import { addReview } from "@/app/actions/site";
 
 export default function ReviewForm({ productId, slug }: { productId: string; slug: string }) {
@@ -17,8 +18,8 @@ export default function ReviewForm({ productId, slug }: { productId: string; slu
           <button
             key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} star${n > 1 ? "s" : ""}`}
             onMouseEnter={() => setHover(n)} onClick={() => setRating(n)}
-            className={`text-3xl transition-transform hover:scale-125 ${(hover || rating) >= n ? "text-[#ffb800]" : "text-ink/20"}`}
-          >★</button>
+            className={`transition-transform hover:scale-115 ${(hover || rating) >= n ? "text-[#ffb800]" : "text-ink/20"}`}
+          ><StarIcon filled={(hover || rating) >= n} className="h-7 w-7" /></button>
         ))}
       </div>
       <input name="title" placeholder="Sum it up (optional)" className="input" maxLength={80} />

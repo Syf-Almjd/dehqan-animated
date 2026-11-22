@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useMounted } from "@/lib/useMounted";
 import ProductVisual from "@/components/ProductVisual";
+import { BagIcon, MinusIcon, PlusIcon, SparklesIcon } from "@/components/Icons";
 import { cartSubtotal, useCart } from "@/store/cart";
 import { FREE_SHIPPING_MIN, money, shippingFor } from "@/lib/format";
 
@@ -17,7 +18,9 @@ export default function CartPage() {
   if (!items.length)
     return (
       <div className="mx-auto max-w-xl px-5 py-28 text-center">
-        <p className="text-6xl">🧺</p>
+        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-parchment text-forest">
+          <BagIcon className="h-8 w-8" />
+        </div>
         <h1 className="font-display mt-4 text-5xl font-bold">Your cart is empty</h1>
         <p className="mt-2 opacity-70">Let&apos;s fix that.</p>
         <Link href="/products" className="btn btn-primary mt-8">Start shopping</Link>
@@ -39,9 +42,9 @@ export default function CartPage() {
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center rounded-full border border-ink/15 bg-white">
-                    <button className="h-9 w-9 font-bold" onClick={() => setQty(i.id, i.qty - 1)} aria-label="Decrease">−</button>
-                    <span className="w-7 text-center text-sm font-bold">{i.qty}</span>
-                    <button className="h-9 w-9 font-bold" onClick={() => setQty(i.id, i.qty + 1)} aria-label="Increase">+</button>
+                    <button className="grid h-9 w-9 place-items-center text-forest" onClick={() => setQty(i.id, i.qty - 1)} aria-label="Decrease"><MinusIcon className="h-3.5 w-3.5" /></button>
+                    <span className="w-7 text-center text-sm font-bold tabular-nums">{i.qty}</span>
+                    <button className="grid h-9 w-9 place-items-center text-forest" onClick={() => setQty(i.id, i.qty + 1)} aria-label="Increase"><PlusIcon className="h-3.5 w-3.5" /></button>
                   </div>
                   <button onClick={() => remove(i.id)} className="text-xs sm:text-sm font-semibold underline opacity-60 hover:opacity-100">Remove</button>
                 </div>
@@ -56,7 +59,7 @@ export default function CartPage() {
               <p className="text-sm font-semibold">Add {money(toFree)} more for free shipping</p>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-ink/10"><div className="h-full bg-mint" style={{ width: `${(subtotal / FREE_SHIPPING_MIN) * 100}%` }} /></div>
             </div>
-          ) : <p className="text-sm font-bold text-mint">🎉 You&apos;ve unlocked free shipping</p>}
+          ) : <p className="flex items-center gap-1.5 text-sm font-bold text-mint"><SparklesIcon className="h-4 w-4 shrink-0" /> You&apos;ve unlocked free shipping</p>}
           <div className="flex justify-between"><span>Subtotal</span><span className="font-bold">{money(subtotal)}</span></div>
           <div className="flex justify-between"><span>Shipping</span><span className="font-bold">{shipping ? money(shipping) : "Free"}</span></div>
           <div className="flex justify-between border-t border-ink/10 pt-3 text-xl font-bold"><span>Total</span><span>{money(subtotal + shipping)}</span></div>

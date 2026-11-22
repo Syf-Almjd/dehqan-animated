@@ -10,6 +10,7 @@ import Magnetic from "@/components/Magnetic";
 import SectionHeading from "@/components/SectionHeading";
 import SpecCards from "@/components/SpecCards";
 import StepsAndPackaging from "@/components/StepsAndPackaging";
+import { PlayIcon } from "@/components/Icons";
 import { Reveal, RevealGroup, ScrubZoom } from "@/components/Reveal";
 import { getCategories, getProducts, getRatings, getReviews } from "@/lib/queries";
 import { ABOUT, PILLARS, REGIONS, SAFFRON_SPECS } from "@/lib/content";
@@ -78,8 +79,8 @@ export default async function Home() {
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-          <span className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 rounded-full bg-forest/80 px-3 py-1 text-[11px] sm:text-xs font-bold text-cream backdrop-blur">
-            ▶ Vineyards &amp; Harvest
+          <span className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 inline-flex items-center gap-1.5 rounded-full bg-forest/80 px-3 py-1 text-[11px] sm:text-xs font-bold text-cream backdrop-blur">
+            <PlayIcon className="h-3 w-3 text-gold" /> Vineyards &amp; Harvest
           </span>
         </ScrubZoom>
         <Reveal className="mt-8 sm:mt-10 grid gap-6 sm:gap-8 md:grid-cols-2 md:divide-x md:divide-ink/10">
@@ -139,8 +140,8 @@ export default async function Home() {
                   playsInline
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/65 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-gold backdrop-blur">
-                  ▶ Saffron Crocus
+                <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[10px] sm:text-[11px] font-bold text-gold backdrop-blur">
+                  <PlayIcon className="h-3 w-3" /> Saffron Crocus
                 </span>
               </Reveal>
             </Tilt>

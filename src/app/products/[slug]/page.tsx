@@ -6,6 +6,7 @@ import ProductGallery from "@/components/ProductGallery";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import ReviewForm from "@/components/ReviewForm";
 import Stars from "@/components/Stars";
+import { PackageIcon, ScaleIcon, StarIcon, VideoIcon, WheatIcon } from "@/components/Icons";
 import { Reveal, RevealGroup } from "@/components/Reveal";
 import { getCategory, getCurrentUser, getProduct, getProducts, getReviews } from "@/lib/queries";
 import { dateFmt, money, SITE_URL } from "@/lib/format";
@@ -41,7 +42,7 @@ export default async function ProductPage({ params }: Params) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-5 pb-24 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-7xl px-4 pt-5 pb-28 sm:px-6 sm:pt-10 sm:pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       
       {/* Breadcrumb - mobile friendly wrap & truncate */}
@@ -77,8 +78,8 @@ export default async function ProductPage({ params }: Params) {
               </span>
             )}
             {p.video_url && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-forest">
-                <span>📹</span> Video Available
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-2.5 py-0.5 text-[11px] font-bold text-forest">
+                <VideoIcon className="h-3.5 w-3.5 text-gold" /> Video Available
               </span>
             )}
           </div>
@@ -144,11 +145,15 @@ export default async function ProductPage({ params }: Params) {
           </Link>
 
           {/* 3 Pillar feature badges */}
-          <div className="mt-6 grid max-w-lg grid-cols-3 gap-2 text-center text-[11px] sm:text-xs font-bold">
-            {[["🌾", "Direct from farmers"], ["⚖️", "Sorted & graded"], ["📦", "Bulk packing available"]].map(([e, t]) => (
-              <div key={t} className="rounded-2xl border border-ink/10 bg-white/70 p-2 sm:p-3 shadow-xs">
-                <div className="text-lg sm:text-xl">{e}</div>
-                <p className="mt-1 leading-tight">{t}</p>
+          <div className="mt-6 grid max-w-lg grid-cols-3 gap-2 text-center text-[11px] sm:text-xs font-bold text-forest">
+            {[
+              { icon: <WheatIcon className="h-5 w-5 text-gold" />, label: "Direct from farmers" },
+              { icon: <ScaleIcon className="h-5 w-5 text-gold" />, label: "Sorted & graded" },
+              { icon: <PackageIcon className="h-5 w-5 text-gold" />, label: "Bulk packing available" },
+            ].map(({ icon, label }) => (
+              <div key={label} className="flex flex-col items-center rounded-2xl border border-ink/10 bg-white/75 p-2.5 sm:p-3.5 shadow-xs">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-forest/5">{icon}</span>
+                <p className="mt-2 leading-tight">{label}</p>
               </div>
             ))}
           </div>
@@ -214,8 +219,10 @@ export default async function ProductPage({ params }: Params) {
           <RevealGroup className="space-y-4">
             {reviews.length === 0 && (
               <div className="card p-8 text-center">
-                <span className="text-3xl">⭐</span>
-                <p className="mt-2 font-display text-lg font-bold text-forest">No reviews yet</p>
+                <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-gold/15 text-gold">
+                  <StarIcon className="h-6 w-6" />
+                </span>
+                <p className="mt-3 font-display text-lg font-bold text-forest">No reviews yet</p>
                 <p className="mt-1 text-xs sm:text-sm text-ink/60">Be the first to share your experience with this harvest!</p>
               </div>
             )}

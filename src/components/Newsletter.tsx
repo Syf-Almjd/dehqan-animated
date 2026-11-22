@@ -1,6 +1,7 @@
 "use client";
 import { useActionState, useEffect, useRef } from "react";
 import gsap from "gsap";
+import { WheatIcon } from "./Icons";
 import { subscribe } from "@/app/actions/site";
 
 export default function Newsletter() {
@@ -21,7 +22,10 @@ export default function Newsletter() {
           <p className="mt-2.5 max-w-sm text-sm sm:text-base text-ink/65">New-season raisins, fresh saffron and honey arrivals. No spam, ever.</p>
         </div>
         {state?.ok ? (
-          <p className="font-display text-3xl font-bold text-leaf">Thank you – you’re on the list. 🌾</p>
+          <p className="font-display flex items-center gap-2.5 text-2xl sm:text-3xl font-bold text-leaf">
+            <WheatIcon className="h-7 w-7 text-gold shrink-0" />
+            <span>Thank you – you’re on the list.</span>
+          </p>
         ) : (
           <form action={action} className="relative flex flex-col gap-3 sm:flex-row">
             <input name="email" type="email" required placeholder="you@email.com" aria-label="Email address" className="input flex-1" />

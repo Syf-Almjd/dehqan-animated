@@ -1,3 +1,4 @@
+import { PackageIcon } from "./Icons";
 import { RevealGroup } from "./Reveal";
 import { PACKAGING, STEPS } from "@/lib/content";
 
@@ -20,7 +21,10 @@ export default function StepsAndPackaging({ light = false }: { light?: boolean }
       </RevealGroup>
       <div className={`mt-4 grid gap-6 rounded-[22px] border p-6 md:grid-cols-2 ${light ? "border-cream/10 bg-cream/5" : "border-gold/30 bg-[#fbf6ea]"}`}>
         <div>
-          <h3 className={`font-display text-2xl font-bold ${light ? "text-cream" : "text-forest"}`}>📦 {PACKAGING.title}</h3>
+          <h3 className={`font-display flex items-center gap-2.5 text-2xl font-bold ${light ? "text-cream" : "text-forest"}`}>
+            <PackageIcon className="h-6 w-6 text-gold shrink-0" />
+            <span>{PACKAGING.title}</span>
+          </h3>
           <p className={`mt-2 text-sm leading-relaxed ${muted}`}>{PACKAGING.body}</p>
         </div>
         <div className="text-right" lang="ar" dir="rtl">
