@@ -133,7 +133,7 @@ export default async function ProductPage({ params }: Params) {
           {/* Wholesale Bulk Order Callout */}
           <Link
             href={`/wholesale?product=${p.slug}`}
-            className="mt-4 flex max-w-lg items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-[#fbf6ea] p-3.5 sm:p-4 text-xs sm:text-sm transition-all hover:border-gold hover:shadow-xs"
+            className="mt-4 flex max-w-lg items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-[#f6ebdc] p-3.5 sm:p-4 text-xs sm:text-sm transition-all hover:border-gold hover:shadow-xs"
           >
             <span>
               <b className="text-forest">Buying in bulk?</b>{" "}

@@ -164,7 +164,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<SP>
           )}
 
           {current?.notes?.map((n) => (
-            <Reveal key={n.title} className="mt-10 grid gap-5 sm:gap-6 rounded-[22px] border border-gold/30 border-l-4 border-l-gold bg-[#fbf6ea] p-5 sm:p-6 md:grid-cols-2">
+            <Reveal key={n.title} className="mt-10 grid gap-5 sm:gap-6 rounded-[22px] border border-gold/30 border-l-4 border-l-gold bg-[#f6ebdc] p-5 sm:p-6 md:grid-cols-2">
               <div><h2 className="font-display text-xl sm:text-2xl font-bold text-forest">{n.title}</h2><p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink/70">{n.body}</p></div>
               <div className="text-right" lang="ar" dir="rtl"><h2 className="font-ar text-xl sm:text-2xl text-leaf">{n.title_ar}</h2><p className="font-ar mt-2 text-xs sm:text-sm leading-loose text-ink/65">{n.body_ar}</p></div>
             </Reveal>

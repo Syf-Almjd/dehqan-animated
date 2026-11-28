@@ -43,7 +43,7 @@ export default async function Account() {
           ) : (
             <RevealGroup className="mt-4 space-y-3">
               {orders.map((o) => (
-                <Link key={o.id} href={`/orders/${o.id}`} className="card flex items-center justify-between gap-4 p-5 transition-all hover:-translate-y-0.5 hover:shadow-[0_28px_50px_-28px_rgba(18,51,33,.55)]">
+                <Link key={o.id} href={`/orders/${o.id}`} className="card flex items-center justify-between gap-4 p-5 transition-all hover:-translate-y-0.5 hover:shadow-[0_28px_50px_-28px_rgba(51,29,17,.5)]">
                   <div><p className="font-bold">#{o.id.slice(0, 8).toUpperCase()}</p><p className="text-sm opacity-60">{dateFmt(o.created_at)} · {o.order_items?.reduce((n, i) => n + i.qty, 0)} items</p></div>
                   <div className="flex items-center gap-3"><span className={`rounded-full px-3 py-1 text-xs font-bold uppercase ${STATUS_COLOR[o.status]}`}>{o.status}</span><p className="font-bold">{money(o.total_cents)}</p></div>
                 </Link>

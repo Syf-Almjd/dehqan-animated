@@ -148,7 +148,7 @@ export default function ProductGallery({
           ref={frame}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          className={`group relative aspect-square sm:aspect-[4/3] w-full select-none overflow-hidden rounded-2xl sm:rounded-[22px] bg-parchment shadow-[0_20px_50px_-25px_rgba(18,51,33,.35)] ${isVideo ? "" : "md:cursor-zoom-in"}`}
+          className={`group relative aspect-square sm:aspect-[4/3] w-full select-none overflow-hidden rounded-2xl sm:rounded-[22px] bg-parchment shadow-[0_20px_50px_-25px_rgba(51,29,17,.35)] ${isVideo ? "" : "md:cursor-zoom-in"}`}
         >
           {/* Main media slides */}
           <div

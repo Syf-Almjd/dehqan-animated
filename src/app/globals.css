@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
-/* Dehqan Farms – palette taken from the export catalogue: forest green, harvest gold, parchment cream. */
+/* Dehqan Farms – warm Afghan dried-fruit palette: roasted almond, sun-dried apricot, honey gold & mulberry cream. */
 :root {
-  --cream: #f8f3e7;
-  --parchment: #f1e8d4;
-  --ink: #16241b;
-  --leaf: #1f5a3c;     /* primary green */
-  --forest: #123321;   /* deep green (cover) */
-  --gold: #c99a2e;     /* harvest gold */
-  --mint: #3f9a62;
+  --cream: #faf3ea;      /* sun-bleached white mulberry cream */
+  --parchment: #f1e3d0;  /* toasted mulberry & blanched almond */
+  --ink: #26180f;        /* deep roasted walnut ink */
+  --leaf: #ae4e16;       /* sun-dried Kandahar apricot (primary CTA) */
+  --forest: #331d11;     /* roasted almond shell (deep hero & headings) */
+  --gold: #ce892b;       /* toasted almond & raw honey amber */
+  --mint: #6b8e4e;       /* natural Afghan pistachio (semantic success) */
   --sky: #3a6ea5;
   --grape: #7a4b8c;
-  --saffron: #b3261e;
-  --line: rgba(22, 36, 27, 0.12);
+  --saffron: #b3261e;    /* Herati saffron crimson */
+  --line: rgba(51, 29, 17, 0.12);
 }
 
 @theme inline {
@@ -48,7 +48,7 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font-lato
     border: 1.5px solid transparent; transition: transform .25s, box-shadow .25s, background .25s, color .25s, border-color .25s;
     cursor: pointer; white-space: nowrap;
   }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(18, 51, 33, .55); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(51, 29, 17, .55); }
   .btn:active { transform: translateY(0); box-shadow: none; }
   .btn:disabled { opacity: .45; pointer-events: none; }
   .btn-primary { background: var(--leaf); color: #fff; }
@@ -59,15 +59,15 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font-lato
   .btn-ghost:hover { background: var(--leaf); color: #fff; }
 
   .input {
-    width: 100%; border: 1.5px solid var(--line); background: #fffdf8; border-radius: 14px;
+    width: 100%; border: 1.5px solid var(--line); background: #fffcf7; border-radius: 14px;
     padding: .75rem 1rem; font-size: .95rem; outline: none; transition: border-color .2s, box-shadow .2s;
   }
-  .input:focus { border-color: var(--leaf); box-shadow: 0 0 0 4px rgba(31, 90, 60, .12); }
+  .input:focus { border-color: var(--leaf); box-shadow: 0 0 0 4px rgba(174, 78, 22, .16); }
   .label { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin-bottom: .35rem; color: var(--leaf); }
 
-  .card { border: 1px solid var(--line); border-radius: 22px; background: #fffdf8; }
+  .card { border: 1px solid var(--line); border-radius: 22px; background: #fffcf7; }
   .card-lift { transition: box-shadow .35s, transform .35s; }
-  .card-lift:hover { box-shadow: 0 28px 50px -28px rgba(18, 51, 33, .55); }
+  .card-lift:hover { box-shadow: 0 28px 50px -28px rgba(51, 29, 17, .5); }
 
   @media (max-width: 640px) {
     .btn { padding: .8rem 1.3rem; font-size: .9rem; }
@@ -101,11 +101,11 @@ details[open] .chev { transform: rotate(45deg); }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Subtle paper grain for the deep-green sections */
+/* Subtle sunlit orchard glow for the deep roasted-almond sections */
 .grain { position: relative; isolation: isolate; }
 .grain::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
-  background: radial-gradient(1200px 500px at 15% 0%, rgba(201,154,46,.18), transparent 60%), radial-gradient(900px 500px at 100% 100%, rgba(63,154,98,.18), transparent 60%);
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .6;
+  background: radial-gradient(1200px 500px at 15% 0%, rgba(206, 137, 43, .22), transparent 60%), radial-gradient(900px 500px at 100% 100%, rgba(174, 78, 22, .22), transparent 60%);
 }
 
 /* ── Mobile-first global improvements ── */

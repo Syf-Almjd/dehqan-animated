@@ -22,7 +22,7 @@ function ToastItem({ t }: { t: Toast }) {
   }, []);
   const tone = t.tone === "err" ? "bg-leaf text-white" : t.tone === "info" ? "bg-gold text-ink" : "bg-ink text-cream";
   return (
-    <div ref={el} role="status" className={`pointer-events-auto flex items-center gap-4 rounded-full border border-ink/15 px-5 py-3 text-sm font-bold shadow-[0_30px_60px_-30px_rgba(18,51,33,.6)] ${tone}`}>
+    <div ref={el} role="status" className={`pointer-events-auto flex items-center gap-4 rounded-full border border-ink/15 px-5 py-3 text-sm font-bold shadow-[0_30px_60px_-30px_rgba(51,29,17,.55)] ${tone}`}>
       <span>{t.text}</span>
       {t.href && <Link href={t.href} onClick={() => dismiss(t.id)} className="underline underline-offset-2">{t.cta ?? "View"}</Link>}
     </div>

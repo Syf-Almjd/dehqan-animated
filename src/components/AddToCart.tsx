@@ -129,7 +129,7 @@ export default function AddToCart({ product }: { product: CardProduct }) {
         createPortal(
           <div
             aria-hidden={!showBar}
-            className={`fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md shadow-[0_-10px_30px_rgba(18,51,33,0.08)] transition-all duration-300 ease-out ${
+            className={`fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md shadow-[0_-10px_30px_rgba(51,29,17,0.1)] transition-all duration-300 ease-out ${
               showBar ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
             }`}
           >

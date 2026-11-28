@@ -34,7 +34,7 @@ export async function sendOrderNotification(order: {
     .join("");
 
   const html = `
-<h2 style="color:#1a3a1a">New Order — ${orderId}</h2>
+<h2 style="color:#331d11">New Order — ${orderId}</h2>
 <h3>Shipping details</h3>
 <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
   <tr><td style="padding:4px 8px;color:#666">Name</td><td style="padding:4px 8px"><b>${shipping.name}</b></td></tr>
@@ -46,7 +46,7 @@ export async function sendOrderNotification(order: {
 </table>
 <h3>Items</h3>
 <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
-  <thead><tr style="background:#f0f0e8"><th style="padding:4px 8px;text-align:left">Product ID</th><th style="padding:4px 8px">Qty</th></tr></thead>
+  <thead><tr style="background:#f5ece0"><th style="padding:4px 8px;text-align:left">Product ID</th><th style="padding:4px 8px">Qty</th></tr></thead>
   <tbody>${rows}</tbody>
 </table>
 <p style="color:#888;font-size:12px;margin-top:24px">Order ID: ${orderId}</p>
@@ -90,7 +90,7 @@ export async function sendInquiryNotification(inquiry: {
   const { name, company, email, phone, country, products, quantity, message } = inquiry;
 
   const html = `
-<h2 style="color:#1a3a1a">New Wholesale Inquiry</h2>
+<h2 style="color:#331d11">New Wholesale Inquiry</h2>
 <table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">
   <tr><td style="padding:4px 8px;color:#666">Name</td><td style="padding:4px 8px"><b>${name}</b></td></tr>
   ${company ? `<tr><td style="padding:4px 8px;color:#666">Company</td><td style="padding:4px 8px">${company}</td></tr>` : ""}

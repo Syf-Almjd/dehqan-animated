@@ -78,7 +78,7 @@ function Palette({ onClose }: { onClose: () => void }) {
   return (
     <div ref={root} role="dialog" aria-modal="true" aria-label="Search products" className="fixed inset-0 z-[70] flex items-start justify-center px-3 pt-4 sm:px-4 sm:pt-[12vh]" onKeyDown={onKey}>
       <div data-backdrop className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={onClose} />
-      <div data-box className="card relative w-full max-w-xl overflow-hidden shadow-[0_30px_60px_-30px_rgba(18,51,33,.6)]">
+      <div data-box className="card relative w-full max-w-xl overflow-hidden shadow-[0_30px_60px_-30px_rgba(51,29,17,.55)]">
         <div className="flex items-center gap-2.5 sm:gap-3 border-b border-ink/10 px-4 sm:px-5 py-3.5 sm:py-4">
           <SearchIcon className="h-5 w-5 shrink-0 text-forest" />
           <input

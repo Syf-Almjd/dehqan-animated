@@ -19,7 +19,7 @@ export default function StepsAndPackaging({ light = false }: { light?: boolean }
           </div>
         ))}
       </RevealGroup>
-      <div className={`mt-4 grid gap-6 rounded-[22px] border p-6 md:grid-cols-2 ${light ? "border-cream/10 bg-cream/5" : "border-gold/30 bg-[#fbf6ea]"}`}>
+      <div className={`mt-4 grid gap-6 rounded-[22px] border p-6 md:grid-cols-2 ${light ? "border-cream/10 bg-cream/5" : "border-gold/30 bg-[#f6ebdc]"}`}>
         <div>
           <h3 className={`font-display flex items-center gap-2.5 text-2xl font-bold ${light ? "text-cream" : "text-forest"}`}>
             <PackageIcon className="h-6 w-6 text-gold shrink-0" />

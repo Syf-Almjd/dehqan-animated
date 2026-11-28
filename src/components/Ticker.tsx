@@ -33,18 +33,14 @@ type Item =
   | { g: keyof typeof glyphs; gap?: number }
   | { img: string; alt: string; gap?: number };
 
-// Concise ticker — a few signature products, clean and punchy.
+// Short, punchy 3-word scroll band
 const SENTENCE: Item[] = [
-  { w: "Raisins" }, { g: "diamond", gap: 0.45 },
-  { img: "/products/cover-raisins.jpg", alt: "Green raisins", gap: 0.45 },
-  { w: "Saffron", hl: "#b3261e", gap: 0.5 }, { g: "crocus", gap: 0.35 },
-  { img: "/products/herati-saffron-1.jpg", alt: "Herati saffron", gap: 0.35 },
-  { w: "Honey", gap: 0.5 }, { g: "drop", gap: 0.35 },
-  { img: "/products/hd/honey-dipper.jpg", alt: "Mountain honey", gap: 0.35 },
-  { w: "Nuts", hl: "#c99a2e", gap: 0.5 }, { g: "sun", gap: 0.4 },
-  { w: "Dried Fruits", gap: 0.5 }, { g: "wheat", gap: 0.4 },
-  { w: "— straight", gap: 0.5 }, { g: "arrow", gap: 0.4 },
-  { w: "to your table", gap: 0.35 }, { g: "heart", gap: 0.4 },
+  { w: "Pure" },
+  { img: "/products/hd/apricots-halves-macro.jpg", alt: "Sun-dried apricots", gap: 0.35 },
+  { w: "Afghan", hl: "--saffron", gap: 0.35 },
+  { g: "wheat", gap: 0.3 },
+  { img: "/products/hd/almonds-kernels-1.jpg", alt: "Afghan almonds", gap: 0.3 },
+  { w: "Harvest", gap: 0.35 },
 ];
 
 // Deterministic "random" bubbles for the parallax depth layers
@@ -69,7 +65,7 @@ export default function Ticker() {
     const el = track.current!;
     const ctx = gsap.context(() => {
       const dist = () => Math.max(0, el.scrollWidth - window.innerWidth);
-      const span = () => `+=${dist()}`;
+      const span = () => `+=${Math.round(dist() * 0.85)}`;
 
       // 1. Vertical scroll → one long horizontal glide. The section pins while the sentence passes by.
       const move = gsap.to(el, {
@@ -84,16 +80,21 @@ export default function Ticker() {
 
       // 2. Parallax depth layers: far bubbles drift slowly, near bubbles rush past.
       const layer = (target: HTMLElement | null, factor: number) =>
-        gsap.to(target, { x: () => -dist() * factor, ease: "none",
-          scrollTrigger: { trigger: section.current, start: "top top", end: span, scrub: 1, invalidateOnRefresh: true } });
+        gsap.to(target, {
+          x: () => -dist() * factor, ease: "none",
+          scrollTrigger: { trigger: section.current, start: "top top", end: span, scrub: 1, invalidateOnRefresh: true }
+        });
       layer(back.current, 0.3);
       layer(front.current, 1.9);
 
       // 3. Highlighted words fill with colour as they reach the reading line.
+      const rootStyle = getComputedStyle(document.documentElement);
       el.querySelectorAll<HTMLElement>("[data-hl]").forEach((word) => {
-        gsap.fromTo(word, { color: "rgba(20,17,15,0)", scale: 0.9 }, {
-          color: word.dataset.hl!, scale: 1.06, ease: "none",
-          scrollTrigger: { trigger: word, containerAnimation: move, start: "left 80%", end: "left 35%", scrub: true },
+        const raw = word.dataset.hl!;
+        const targetColor = raw.startsWith("--") ? rootStyle.getPropertyValue(raw).trim() || "#b3261e" : raw;
+        gsap.fromTo(word, { color: "rgba(20,17,15,0)", scale: 0.92 }, {
+          color: targetColor, scale: 1.05, ease: "none",
+          scrollTrigger: { trigger: word, containerAnimation: move, start: "left 85%", end: "left 45%", scrub: true },
         });
       });
 
@@ -108,8 +109,10 @@ export default function Ticker() {
 
       // 4b. Inline photos roll in like coins.
       el.querySelectorAll<HTMLElement>("[data-photo] > span").forEach((ph) => {
-        gsap.fromTo(ph, { scale: 0.2, rotation: -180 }, { scale: 1, rotation: 0, ease: "back.out(1.8)",
-          scrollTrigger: { trigger: ph, containerAnimation: move, start: "left 100%", end: "left 60%", scrub: true } });
+        gsap.fromTo(ph, { scale: 0.2, rotation: -180 }, {
+          scale: 1, rotation: 0, ease: "back.out(1.8)",
+          scrollTrigger: { trigger: ph, containerAnimation: move, start: "left 100%", end: "left 60%", scrub: true }
+        });
       });
 
       // 5. 3D "drum": every word is curved around a cylinder based on its distance from screen centre,
@@ -156,50 +159,50 @@ export default function Ticker() {
     // The wrapper matters: GSAP's pin inserts a "pin-spacer" around <section>. React owns this outer div,
     // so on route change it removes the wrapper cleanly instead of crashing on the moved node.
     <div>
-    <section ref={section} aria-label="From the farmer’s hand" className="relative h-[68vh] sm:h-[82vh] lg:h-screen overflow-hidden bg-parchment text-forest" style={{ perspective: PERSPECTIVE }}>
-      {/* far layer */}
-      <div ref={back} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[260vw]">
-        {BACK.map((b, i) => (
-          <span key={i} className="absolute rounded-full border border-gold/40" style={{ left: `${b.left}%`, top: `${b.top}%`, width: b.size, height: b.size }} />
-        ))}
-      </div>
+      <section ref={section} aria-label="From the farmer’s hand" className="relative h-[68vh] sm:h-[82vh] lg:h-screen overflow-hidden bg-parchment text-forest" style={{ perspective: PERSPECTIVE }}>
+        {/* far layer */}
+        <div ref={back} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-[260vw]">
+          {BACK.map((b, i) => (
+            <span key={i} className="absolute rounded-full border border-gold/40" style={{ left: `${b.left}%`, top: `${b.top}%`, width: b.size, height: b.size }} />
+          ))}
+        </div>
 
-      <p className="absolute left-4 top-6 z-30 text-[11px] sm:text-xs font-bold uppercase tracking-[.18em] sm:left-6 sm:top-14 md:left-10 lg:top-20">The harvest · keep scrolling ↓ · <span className="font-ar tracking-normal" lang="ar">من يد المزارع</span></p>
+        <p className="absolute left-4 top-6 z-30 text-[11px] sm:text-xs font-bold uppercase tracking-[.18em] sm:left-6 sm:top-14 md:left-10 lg:top-20">The harvest · keep scrolling ↓ · <span className="font-ar tracking-normal" lang="ar">من يد المزارع</span></p>
 
-      <div
-        ref={track}
-        className="font-display relative z-10 flex h-full w-max items-center whitespace-nowrap pl-[10vw] pr-[26vw] font-bold leading-none will-change-transform"
-        style={{ fontSize: "clamp(2.8rem, 13vw, 14rem)", transformStyle: "preserve-3d" }}
-      >
-        {SENTENCE.map((it, i) => {
-          const style = { marginLeft: `${it.gap ?? 0}em` };
-          if ("g" in it)
-            return <span key={i} data-item data-glyph className="inline-flex items-center" style={style}><span className="inline-flex">{glyphs[it.g]}</span></span>;
-          if ("img" in it)
-            return (
-              <span key={i} data-item data-photo className="relative inline-block shrink-0" style={{ ...style, width: "0.95em", height: "0.95em" }}>
-                <span className="absolute inset-0 overflow-hidden rounded-full border-[0.035em] border-gold shadow-[0_.1em_.25em_-.08em_rgba(18,51,33,.6)]">
-                  <Image src={it.img} alt={it.alt} fill sizes="240px" className="object-cover" />
+        <div
+          ref={track}
+          className="font-display relative z-10 flex h-full w-max items-center whitespace-nowrap pl-[8vw] pr-[12vw] font-bold leading-none will-change-transform"
+          style={{ fontSize: "clamp(2.8rem, 13vw, 14rem)", transformStyle: "preserve-3d" }}
+        >
+          {SENTENCE.map((it, i) => {
+            const style = { marginLeft: `${it.gap ?? 0}em` };
+            if ("g" in it)
+              return <span key={i} data-item data-glyph className="inline-flex items-center" style={style}><span className="inline-flex">{glyphs[it.g]}</span></span>;
+            if ("img" in it)
+              return (
+                <span key={i} data-item data-photo className="relative inline-block shrink-0" style={{ ...style, width: "0.95em", height: "0.95em" }}>
+                  <span className="absolute inset-0 overflow-hidden rounded-full border-[0.035em] border-gold shadow-[0_.1em_.25em_-.08em_rgba(20,15,10,.45)]">
+                    <Image src={it.img} alt={it.alt} fill sizes="240px" className="object-cover" />
+                  </span>
                 </span>
-              </span>
+              );
+            return it.hl ? (
+              <span key={i} data-item data-hl={it.hl} className="inline-block" style={{ ...style, WebkitTextStroke: "0.025em var(--forest)", paintOrder: "stroke fill", color: "transparent" }}>{it.w}</span>
+            ) : (
+              <span key={i} data-item className="inline-block" style={style}>{it.w}</span>
             );
-          return it.hl ? (
-            <span key={i} data-item data-hl={it.hl} className="inline-block" style={{ ...style, WebkitTextStroke: "0.025em #123321", paintOrder: "stroke fill", color: "transparent" }}>{it.w}</span>
-          ) : (
-            <span key={i} data-item className="inline-block" style={style}>{it.w}</span>
-          );
-        })}
-      </div>
+          })}
+        </div>
 
-      {/* near layer – big soft bubbles that rush past the camera */}
-      <div ref={front} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[420vw]">
-        {FRONT.map((b, i) => (
-          <span key={i} className="absolute rounded-full border-2 border-gold/30 bg-gold/10 blur-[3px]" style={{ left: `${b.left}%`, top: `${b.top * 0.9}%`, width: b.size, height: b.size }} />
-        ))}
-      </div>
+        {/* near layer – big soft bubbles that rush past the camera */}
+        <div ref={front} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[420vw]">
+          {FRONT.map((b, i) => (
+            <span key={i} className="absolute rounded-full border-2 border-gold/30 bg-gold/10 blur-[3px]" style={{ left: `${b.left}%`, top: `${b.top * 0.9}%`, width: b.size, height: b.size }} />
+          ))}
+        </div>
 
-      <div className="absolute inset-x-0 bottom-0 z-30 h-1.5 bg-forest/10"><div ref={bar} className="h-full origin-left scale-x-0 bg-gold" /></div>
-    </section>
+        <div className="absolute inset-x-0 bottom-0 z-30 h-1.5 bg-forest/10"><div ref={bar} className="h-full origin-left scale-x-0 bg-gold" /></div>
+      </section>
     </div>
   );
 }

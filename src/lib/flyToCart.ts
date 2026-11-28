@@ -14,7 +14,7 @@ export function flyToCart(source: Element | null | undefined, onDone?: () => voi
   Object.assign(clone.style, {
     position: "fixed", inset: "auto", left: `${s.left}px`, top: `${s.top}px`, width: `${s.width}px`, height: `${s.height}px`,
     zIndex: "90", pointerEvents: "none", margin: "0", objectFit: "cover", borderRadius: "18px",
-    boxShadow: "0 20px 40px -18px rgba(18,51,33,.6)",
+    boxShadow: "0 20px 40px -18px rgba(51,29,17,.55)",
   });
   if (clone instanceof HTMLImageElement) clone.src = (source as HTMLImageElement).currentSrc || clone.src;
   document.body.appendChild(clone);
