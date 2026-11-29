@@ -21,10 +21,14 @@ export async function sendOrderNotification(order: {
     name: string;
     email: string;
     phone: string;
+    house?: string;
+    street?: string;
     address: string;
     city: string;
+    state?: string;
     zip: string;
     country: string;
+    payment?: "bank" | "cod";
   };
   coupon?: string | null;
 }) {
@@ -33,6 +37,9 @@ export async function sendOrderNotification(order: {
     .map((i) => `<tr><td style="padding:4px 8px">${i.id}</td><td style="padding:4px 8px;text-align:center">${i.qty}</td></tr>`)
     .join("");
 
+  const cityState = [shipping.zip, shipping.city, shipping.state].filter(Boolean).join(", ");
+  const paymentLabel = shipping.payment === "cod" ? "Cash on delivery" : shipping.payment === "bank" ? "Bank Transfer" : "";
+
   const html = `
 <h2 style="color:#331d11">New Order — ${orderId}</h2>
 <h3>Shipping details</h3>
@@ -40,8 +47,11 @@ export async function sendOrderNotification(order: {
   <tr><td style="padding:4px 8px;color:#666">Name</td><td style="padding:4px 8px"><b>${shipping.name}</b></td></tr>
   <tr><td style="padding:4px 8px;color:#666">Email</td><td style="padding:4px 8px">${shipping.email}</td></tr>
   <tr><td style="padding:4px 8px;color:#666">Phone</td><td style="padding:4px 8px">${shipping.phone || "—"}</td></tr>
-  <tr><td style="padding:4px 8px;color:#666">Address</td><td style="padding:4px 8px">${shipping.address}, ${shipping.city} ${shipping.zip}</td></tr>
+  ${shipping.house ? `<tr><td style="padding:4px 8px;color:#666">House / Unit</td><td style="padding:4px 8px">${shipping.house}</td></tr>` : ""}
+  ${shipping.street ? `<tr><td style="padding:4px 8px;color:#666">Street</td><td style="padding:4px 8px">${shipping.street}</td></tr>` : `<tr><td style="padding:4px 8px;color:#666">Address</td><td style="padding:4px 8px">${shipping.address}</td></tr>`}
+  <tr><td style="padding:4px 8px;color:#666">City / State / Postcode</td><td style="padding:4px 8px">${cityState}</td></tr>
   <tr><td style="padding:4px 8px;color:#666">Country</td><td style="padding:4px 8px">${shipping.country}</td></tr>
+  ${paymentLabel ? `<tr><td style="padding:4px 8px;color:#666">Payment</td><td style="padding:4px 8px">${paymentLabel}</td></tr>` : ""}
   ${coupon ? `<tr><td style="padding:4px 8px;color:#666">Coupon</td><td style="padding:4px 8px">${coupon}</td></tr>` : ""}
 </table>
 <h3>Items</h3>
@@ -59,13 +69,15 @@ export async function sendOrderNotification(order: {
     `  Name:    ${shipping.name}`,
     `  Email:   ${shipping.email}`,
     `  Phone:   ${shipping.phone || "—"}`,
-    `  Address: ${shipping.address}, ${shipping.city} ${shipping.zip}, ${shipping.country}`,
+    `  Address: ${shipping.address}`,
+    `  Area:    ${cityState}, ${shipping.country}`,
+    paymentLabel ? `  Payment: ${paymentLabel}` : "",
     coupon ? `  Coupon:  ${coupon}` : "",
     ``,
     `Items`,
     ...items.map((i) => `  ${i.id} × ${i.qty}`),
   ]
-    .filter((l) => l !== undefined)
+    .filter((l) => l !== "")
     .join("\n");
 
   await createTransport().sendMail({

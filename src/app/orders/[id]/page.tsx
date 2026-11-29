@@ -70,7 +70,11 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       </div>
       <div className="card mt-4 p-5 sm:p-6 text-sm">
         <p className="label">Shipping to</p>
-        <p className="font-semibold">{o.shipping.name}<br />{o.shipping.address}<br />{o.shipping.city} {o.shipping.zip}, {o.shipping.country}</p>
+        <p className="font-semibold">
+          {o.shipping.name}<br />
+          {o.shipping.address}<br />
+          {[o.shipping.zip, o.shipping.city, o.shipping.state].filter(Boolean).join(", ")}, {o.shipping.country}
+        </p>
       </div>
       <div className="mt-8 flex flex-wrap gap-3"><Link href="/account" className="btn btn-dark">My orders</Link><Link href="/products" className="btn btn-ghost">Keep shopping</Link></div>
     </div>

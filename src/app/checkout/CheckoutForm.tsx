@@ -1,20 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import ProductVisual from "@/components/ProductVisual";
-import { AlertIcon, BagIcon, BankIcon, CashIcon, LockIcon, TicketIcon } from "@/components/Icons";
+import { AlertIcon, BagIcon, BankIcon, CashIcon, CheckCircleIcon, LockIcon, TicketIcon } from "@/components/Icons";
 import { checkCoupon, placeOrder } from "@/app/actions/checkout";
 import { cartSubtotal, useCart } from "@/store/cart";
+import { COUNTRIES, MALAYSIA_CITIES, MALAYSIA_STATES, useCheckoutProfile } from "@/store/checkout";
 import { money, totals } from "@/lib/format";
 import { useMounted } from "@/lib/useMounted";
-
-const F = ({ n, label, def = "", type = "text", req = true, span = false, auto }: { n: string; label: string; def?: string; type?: string; req?: boolean; span?: boolean; auto?: string }) => (
-  <div className={span ? "sm:col-span-2" : ""}>
-    <label className="label" htmlFor={n}>{label}{!req && <span className="normal-case opacity-50"> (optional)</span>}</label>
-    <input id={n} name={n} type={type} defaultValue={def} required={req} autoComplete={auto} className="input" />
-  </div>
-);
 
 // Demo bank transfer details shown when user selects Bank Transfer
 function BankTransferDetails() {
@@ -25,27 +19,27 @@ function BankTransferDetails() {
       </p>
       <div className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
         <div>
-          <p className="label !mb-0.5">Bank Name</p>
+          <p className="label mb-0.5">Bank Name</p>
           <p className="font-semibold text-ink">Demo International Bank</p>
         </div>
         <div>
-          <p className="label !mb-0.5">Account Name</p>
+          <p className="label mb-0.5">Account Name</p>
           <p className="font-semibold text-ink">Dehqan Farms Export Co.</p>
         </div>
         <div>
-          <p className="label !mb-0.5">Account Number</p>
+          <p className="label mb-0.5">Account Number</p>
           <p className="font-mono font-semibold text-ink">1234-5678-9012</p>
         </div>
         <div>
-          <p className="label !mb-0.5">IBAN / SWIFT</p>
+          <p className="label mb-0.5">IBAN / SWIFT</p>
           <p className="font-mono font-semibold text-ink">DEMO0012 / DEMOBANK</p>
         </div>
         <div>
-          <p className="label !mb-0.5">Routing Number</p>
+          <p className="label mb-0.5">Routing Number</p>
           <p className="font-mono font-semibold text-ink">021-000-021</p>
         </div>
         <div>
-          <p className="label !mb-0.5">Reference</p>
+          <p className="label mb-0.5">Reference</p>
           <p className="font-mono font-semibold text-ink">Your order number</p>
         </div>
       </div>
@@ -60,18 +54,31 @@ function BankTransferDetails() {
 export default function CheckoutForm({ email, name }: { email: string; name: string }) {
   const router = useRouter();
   const { items, clear, coupon, setCoupon } = useCart();
+  const { profile, hasSaved, update, saveAll, reset } = useCheckoutProfile();
   const mounted = useMounted();
   const [error, setError] = useState("");
   const [code, setCode] = useState("");
   const [couponMsg, setCouponMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [discount, setDiscount] = useState(0);
-  const [payment, setPayment] = useState<"bank" | "cod">("bank");
   const [pending, start] = useTransition();
   const [checking, startCheck] = useTransition();
+
+  // Seed name/email from signed-in account if local saved profile doesn't have them yet
+  useEffect(() => {
+    if (!mounted) return;
+    const patch: Partial<typeof profile> = {};
+    if (name && !profile.name) patch.name = name;
+    if (email && !profile.email) patch.email = email;
+    if (Object.keys(patch).length > 0) update(patch);
+  }, [mounted, name, email, profile.name, profile.email, update]);
 
   if (!mounted) return <div className="min-h-[60vh]" />;
   const subtotal = cartSubtotal(items);
   const t = totals(subtotal, coupon ? discount : 0);
+  const isMalaysia = profile.country === "Malaysia";
+  const citySuggestions = isMalaysia
+    ? (profile.state && MALAYSIA_CITIES[profile.state]) || Object.values(MALAYSIA_CITIES).flat()
+    : [];
 
   if (!items.length)
     return (
@@ -91,13 +98,39 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
       else { setCoupon(r.code!); setDiscount(r.discount!); setCouponMsg({ ok: true, text: `${r.code} applied – you save ${money(r.discount!)}` }); }
     });
 
-  function submit(fd: FormData) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     setError("");
-    const g = (k: string) => String(fd.get(k) ?? "");
+    const cleaned = {
+      name: profile.name.trim(),
+      email: profile.email.trim(),
+      phone: profile.phone.trim(),
+      house: profile.house.trim(),
+      street: profile.street.trim(),
+      city: profile.city.trim(),
+      state: profile.state.trim(),
+      zip: profile.zip.trim(),
+      country: profile.country.trim() || "Malaysia",
+      payment: profile.payment,
+    };
+    saveAll(cleaned);
+    const fullAddress = [cleaned.house, cleaned.street].filter(Boolean).join(", ");
     start(async () => {
       const res = await placeOrder({
         items: items.map((i) => ({ id: i.id, qty: i.qty })),
-        shipping: { name: g("name"), email: g("email"), phone: g("phone"), address: g("address"), city: g("city"), zip: g("zip"), country: g("country") },
+        shipping: {
+          name: cleaned.name,
+          email: cleaned.email,
+          phone: cleaned.phone,
+          house: cleaned.house,
+          street: cleaned.street,
+          address: fullAddress,
+          city: cleaned.city,
+          state: cleaned.state,
+          zip: cleaned.zip,
+          country: cleaned.country,
+          payment: cleaned.payment,
+        },
         coupon,
       });
       if (res.error) return setError(res.error);
@@ -114,26 +147,167 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
         <li className="rounded-full bg-ink px-3 py-1 text-cream">Details &amp; payment</li><li className="opacity-30">→</li>
         <li className="opacity-50">Done</li>
       </ol>
-      <h1 className="font-display mt-4 text-4xl font-bold sm:text-5xl lg:text-6xl">Checkout</h1>
+      <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
+        <h1 className="font-display text-4xl font-bold sm:text-5xl lg:text-6xl">Checkout</h1>
+        {hasSaved && (profile.name || profile.house || profile.street) && (
+          <div className="flex items-center gap-3 rounded-full border border-mint/30 bg-mint/10 px-3.5 py-1.5 text-xs font-bold text-forest">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircleIcon className="h-4 w-4 text-mint shrink-0" />
+              Details saved on this device
+            </span>
+            <button
+              type="button"
+              onClick={reset}
+              className="text-leaf underline underline-offset-2 hover:text-forest"
+            >
+              Clear
+            </button>
+          </div>
+        )}
+      </div>
 
       <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[1fr_400px]">
-        <form action={submit} id="checkout" className="space-y-5 sm:space-y-6">
+        <form onSubmit={onSubmit} id="checkout" className="space-y-5 sm:space-y-6">
 
           {/* 1. Contact */}
           <fieldset className="card grid gap-4 p-5 sm:p-6 sm:grid-cols-2">
             <legend className="font-display float-left mb-2 w-full text-xl font-bold sm:text-2xl">1. Contact</legend>
-            <F n="name" label="Full name" def={name} auto="name" />
-            <F n="email" label="Email" type="email" def={email} auto="email" />
-            <F n="phone" label="Phone" type="tel" req={false} span auto="tel" />
+            <div>
+              <label className="label" htmlFor="name">Full name</label>
+              <input
+                id="name" name="name" type="text" required autoComplete="name"
+                value={profile.name}
+                onChange={(e) => update({ name: e.target.value })}
+                placeholder="e.g. Ahmad Farhan"
+                className="input"
+              />
+            </div>
+            <div>
+              <label className="label" htmlFor="email">Email</label>
+              <input
+                id="email" name="email" type="email" required autoComplete="email"
+                value={profile.email}
+                onChange={(e) => update({ email: e.target.value })}
+                placeholder="you@email.com"
+                className="input"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="label" htmlFor="phone">Phone <span className="normal-case opacity-50">(for courier delivery)</span></label>
+              <input
+                id="phone" name="phone" type="tel" autoComplete="tel"
+                value={profile.phone}
+                onChange={(e) => update({ phone: e.target.value })}
+                placeholder={isMalaysia ? "e.g. +60 12-345 6789" : "+1 234 567 8900"}
+                className="input"
+              />
+            </div>
           </fieldset>
 
-          {/* 2. Shipping */}
+          {/* 2. Shipping — Malaysian style */}
           <fieldset className="card grid gap-4 p-5 sm:p-6 sm:grid-cols-2">
             <legend className="font-display float-left mb-2 w-full text-xl font-bold sm:text-2xl">2. Shipping address</legend>
-            <F n="address" label="Street address" span auto="street-address" />
-            <F n="city" label="City" auto="address-level2" />
-            <F n="zip" label="ZIP / Postal code" auto="postal-code" />
-            <F n="country" label="Country" def="United States" span auto="country-name" />
+
+            <div className="sm:col-span-2">
+              <label className="label" htmlFor="country">Country</label>
+              <select
+                id="country" name="country" required autoComplete="country-name"
+                value={profile.country}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  update({
+                    country: next,
+                    // Clear Malaysian state if switching away from Malaysia, or keep if switching back
+                    state: next === "Malaysia" && !MALAYSIA_STATES.includes(profile.state as (typeof MALAYSIA_STATES)[number]) ? "" : profile.state,
+                  });
+                }}
+                className="input"
+              >
+                {COUNTRIES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="label" htmlFor="house">House / Unit / Building No.</label>
+              <input
+                id="house" name="house" type="text" required autoComplete="address-line1"
+                value={profile.house}
+                onChange={(e) => update({ house: e.target.value })}
+                placeholder={isMalaysia ? "e.g. No. 12, Unit B-10-03, Residensi Vista" : "House / apartment / unit number"}
+                className="input"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="label" htmlFor="street">Street Name / Taman</label>
+              <input
+                id="street" name="street" type="text" required autoComplete="address-line2"
+                value={profile.street}
+                onChange={(e) => update({ street: e.target.value })}
+                placeholder={isMalaysia ? "e.g. Jalan Bukit Bintang, Taman Tun Dr Ismail" : "Street name & neighbourhood"}
+                className="input"
+              />
+            </div>
+
+            <div>
+              <label className="label" htmlFor="state">
+                {isMalaysia ? "State / Federal Territory" : "State / Province"}
+              </label>
+              {isMalaysia ? (
+                <select
+                  id="state" name="state" required autoComplete="address-level1"
+                  value={profile.state}
+                  onChange={(e) => update({ state: e.target.value })}
+                  className="input"
+                >
+                  <option value="">Select state…</option>
+                  {MALAYSIA_STATES.map((st) => (
+                    <option key={st} value={st}>{st}</option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  id="state" name="state" type="text" autoComplete="address-level1"
+                  value={profile.state}
+                  onChange={(e) => update({ state: e.target.value })}
+                  placeholder="State or region"
+                  className="input"
+                />
+              )}
+            </div>
+
+            <div>
+              <label className="label" htmlFor="city">City / Town</label>
+              <input
+                id="city" name="city" type="text" required autoComplete="address-level2"
+                list={isMalaysia ? "malaysia-cities" : undefined}
+                value={profile.city}
+                onChange={(e) => update({ city: e.target.value })}
+                placeholder={isMalaysia ? "e.g. Shah Alam, Petaling Jaya, Alor Setar" : "City"}
+                className="input"
+              />
+              {isMalaysia && (
+                <datalist id="malaysia-cities">
+                  {citySuggestions.map((c) => (
+                    <option key={c} value={c} />
+                  ))}
+                </datalist>
+              )}
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="label" htmlFor="zip">{isMalaysia ? "Postcode" : "ZIP / Postal code"}</label>
+              <input
+                id="zip" name="zip" type="text" required autoComplete="postal-code"
+                inputMode={isMalaysia ? "numeric" : "text"}
+                value={profile.zip}
+                onChange={(e) => update({ zip: e.target.value })}
+                placeholder={isMalaysia ? "e.g. 40150" : "Postal / ZIP code"}
+                className="input"
+              />
+            </div>
           </fieldset>
 
           {/* 3. Payment */}
@@ -142,13 +316,13 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
 
             {/* Bank Transfer */}
             <label
-              className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition-colors ${payment === "bank" ? "border-gold bg-gold/10" : "border-ink/10 hover:border-gold/40"}`}
-              onClick={() => setPayment("bank")}
+              className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition-colors ${profile.payment === "bank" ? "border-gold bg-gold/10" : "border-ink/10 hover:border-gold/40"}`}
+              onClick={() => update({ payment: "bank" })}
             >
               <input
                 type="radio" name="payment" value="bank"
-                checked={payment === "bank"}
-                onChange={() => setPayment("bank")}
+                checked={profile.payment === "bank"}
+                onChange={() => update({ payment: "bank" })}
                 className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--gold)]"
               />
               <div>
@@ -157,17 +331,17 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
               </div>
             </label>
 
-            {payment === "bank" && <BankTransferDetails />}
+            {profile.payment === "bank" && <BankTransferDetails />}
 
             {/* Cash on Delivery */}
             <label
-              className={`mt-3 flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition-colors ${payment === "cod" ? "border-leaf bg-leaf/10" : "border-ink/10 hover:border-leaf/30"}`}
-              onClick={() => setPayment("cod")}
+              className={`mt-3 flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition-colors ${profile.payment === "cod" ? "border-leaf bg-leaf/10" : "border-ink/10 hover:border-leaf/30"}`}
+              onClick={() => update({ payment: "cod" })}
             >
               <input
                 type="radio" name="payment" value="cod"
-                checked={payment === "cod"}
-                onChange={() => setPayment("cod")}
+                checked={profile.payment === "cod"}
+                onChange={() => update({ payment: "cod" })}
                 className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--leaf)]"
               />
               <div>
@@ -204,8 +378,8 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
               </div>
             ) : (
               <form onSubmit={(e) => { e.preventDefault(); apply(code); }} className="flex gap-2">
-                <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Discount code" aria-label="Discount code" className="input !py-2 uppercase" />
-                <button disabled={checking || !code} className="btn btn-dark !py-2 shrink-0">{checking ? "…" : "Apply"}</button>
+                <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Discount code" aria-label="Discount code" className="input py-2 uppercase" />
+                <button disabled={checking || !code} className="btn btn-dark py-2 shrink-0">{checking ? "…" : "Apply"}</button>
               </form>
             )}
             {couponMsg && !couponMsg.ok && <p className="mt-2 text-xs font-bold text-saffron">{couponMsg.text}</p>}
@@ -218,7 +392,7 @@ export default function CheckoutForm({ email, name }: { email: string; name: str
             <div className="flex justify-between"><span>Shipping</span><span className="font-bold">{t.shipping ? money(t.shipping) : "Free"}</span></div>
           </div>
           <div className="flex justify-between border-t border-ink/10 pt-3 text-xl font-bold sm:text-2xl"><span>Total</span><span>{money(t.total)}</span></div>
-          <button form="checkout" disabled={pending} className="btn btn-primary w-full !py-4 text-base">
+          <button form="checkout" disabled={pending} className="btn btn-primary w-full py-4 text-base">
             {pending ? "Placing order…" : `Place order · ${money(t.total)}`}
           </button>
           <p className="flex items-center justify-center gap-1.5 text-xs opacity-60">

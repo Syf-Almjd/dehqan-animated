@@ -252,7 +252,7 @@ const seeds: Seed[] = [
   {
     cat: "honey", slug: "badakhshan-mountain-honey", name: "Mountain Honey", name_ar: "العسل الجبلي",
     origin: "Badakhshan & Takhar", origin_ar: "بدخشان وتخار", unit: "1 kg jar",
-    images: img("hd/honey-dipper.jpg", "hd/honey-jar-dark.jpg", "honey-amber.jpg", "honey-golden.jpg", "honey-dark.jpg", "hd/honey-comb-bee.jpg", "hd/honey-comb-raw.jpg", "hd/honey-harvest-dripping.jpg"),
+    images: img("hd/honey-dipper.jpg", "hd/honey-jar-dark.jpg", "honey-amber.jpg", "honey-golden.jpg", "honey-dark.jpg", "hd/honey-comb-bee.jpg", "hd/honey-comb-raw.jpg", "hd/honey-comb-macro.jpg"),
     video_url: "/videos/honey-beekeeping.mp4",
     description: "Pure honey from the high mountain meadows of Badakhshan and Takhar: thick, aromatic and naturally harvested. Colour, aroma and texture vary naturally with the season and the flowers of each harvest.",
     description_ar: "عسل صافٍ من المروج الجبلية العالية في بدخشان وتخار: كثيف وعطري ويُحصد طبيعياً. يختلف لون العسل وعطره وقوامه طبيعياً باختلاف الموسم وأزهار كل موسم حصاد.",
